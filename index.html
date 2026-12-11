@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guest lecture and field visit directory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF1D0">
+<title>Sampark: guest lecture and field visit directory</title>
 <style>
 :root{
   --page:#FFFCF5;        /* page */
@@ -32,12 +33,25 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* header */
 .band{background:var(--band);border-bottom:1px solid var(--line);padding:20px 0 34px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
-.brand{font-weight:700;font-size:17px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.01em}
+.brandsub{font-weight:400;font-size:14px;color:var(--muted);margin-left:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:26px;max-width:900px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;text-align:left;font:inherit;color:inherit}
+button.stat{cursor:pointer;transition:background .12s,border-color .12s}
+button.stat:hover{background:#FFF9EC;border-color:#E9B968}
+button.stat[aria-pressed=true]{background:var(--btn);border-color:#E9B968}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:700;color:var(--accent)}
+.stat span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.stat.bump b{animation:bump .7s ease}
+.btn{white-space:nowrap}
+@media (max-width:520px){.brandsub{display:none}}
+@keyframes bump{0%{transform:translateY(0)}35%{transform:translateY(-4px);color:#C9772F}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.stat.bump b{animation:none}}
 .btn{display:inline-flex;align-items:center;border:1px solid #E9B968;background:var(--btn);color:var(--text);padding:9px 20px;border-radius:999px;font-weight:700;cursor:pointer;transition:background .12s}
 .btn:hover{background:var(--btn-hover)}
 .btn.ghost{background:transparent;border-color:var(--line)}
 .btn.ghost:hover{background:#FFF6E3}
-h1{font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 10px;max-width:16em;letter-spacing:-.01em}
+h1{font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 10px;max-width:21em;letter-spacing:-.01em}
 .lead{margin:0 0 22px;font-size:17px;color:var(--muted);max-width:38em}
 .search{position:relative;max-width:720px}
 .search input{width:100%;padding:16px 52px 16px 20px;font-size:18px;border:1px solid #E5D0A2;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(168,120,40,.08)}
@@ -125,6 +139,19 @@ label small{font-weight:400;color:var(--muted)}
   .f{grid-template-columns:1fr}
   .search input{font-size:16px;padding:14px 46px 14px 16px}
   select{max-width:100%}
+  .wrap{padding:0 16px}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px}
+  .controls .seg{grid-column:1/-1;display:flex}
+  .controls .seg button{flex:1;padding:11px 4px;font-size:14.5px;white-space:nowrap}
+  .controls select{width:100%;min-height:44px;font-size:16px}
+  .controls #fSort{grid-column:1/-1}
+  .btn,.count .btn{min-height:44px}
+  .count{gap:10px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .stat{padding:12px 14px}.stat b{font-size:26px}
+  .stat:nth-child(5){grid-column:1/-1}
+  dialog{width:100%;max-width:100%;margin:auto 0 0 0;border-radius:18px 18px 0 0;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom)}
+  .f input[type=text],.f input[type=tel],.f select,.f textarea{min-height:46px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -134,15 +161,16 @@ label small{font-weight:400;color:var(--muted)}
 <header class="band">
   <div class="wrap">
     <div class="top">
-      <span class="brand">GL/FV Directory</span>
+      <span class="brand">Sampark <span class="brandsub">GL/FV directory</span></span>
       <button class="btn" id="addBtn" type="button">Add to directory</button>
     </div>
     <h1>Find a guest to invite or a place to visit</h1>
     <p class="lead" id="lead">Guest speakers and field-visit places used by our schools, with their contacts.</p>
     <form class="search" role="search" onsubmit="return false">
-      <input id="q" type="search" placeholder="Search by name, place, sector or phone" autocomplete="off" aria-label="Search the directory">
+      <input id="q" type="search" placeholder="Search name, place, sector, phone" autocomplete="off" aria-label="Search the directory">
       <svg viewBox="0 0 24 24" fill="none" stroke="#7A614E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </form>
+    <div class="stats" id="stats" aria-label="Directory totals"></div>
   </div>
 </header>
 
@@ -281,13 +309,49 @@ function load(){
   var url=API?API+(API.indexOf('?')>-1?'&':'?')+'action=data':'data.json';
   return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
 }
+var lastStats={};
+function stats(){
+  var g=DIR.filter(function(d){return d.type==='Guest Lecture'}).length,v=DIR.filter(function(d){return d.type==='Field Visit'}).length;
+  var items=[
+    ['all',DIR.length,'entries in total',''],
+    ['Guest Lecture',g,'guest speakers','type'],
+    ['Field Visit',v,'places to visit','type'],
+    ['d',uniq(DIR.map(function(d){return d.district})).length,'districts',''],
+    ['s',uniq(DIR.map(function(d){return d.sector})).length,'sectors','']
+  ];
+  $('stats').innerHTML=items.map(function(i){
+    var tag=i[3]?'button type="button" data-stype="'+i[0]+'" aria-pressed="'+(state.type===i[0])+'"':'div';
+    var cls='stat'+(lastStats[i[0]]!==undefined&&lastStats[i[0]]!==i[1]?' bump':'');
+    return '<'+tag+' class="'+cls+'"><b>'+i[1]+'</b><span>'+i[2]+'</span></'+(i[3]?'button':'div')+'>';
+  }).join('');
+  items.forEach(function(i){lastStats[i[0]]=i[1]});
+}
+$('stats').addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-stype]');if(!b)return;
+  var t=b.getAttribute('data-stype');state.type=state.type===t?'':t;state.limit=48;syncSeg();render();
+  $('grid').scrollIntoView({behavior:'smooth',block:'start'});
+});
+function sig(d){return d.length+'|'+d.map(function(x){return x.id+(x.phone||'')+(x.name||'')}).join(',')}
+function refresh(){
+  if(!API||document.hidden)return;
+  if(document.querySelector('dialog[open]'))return;
+  load().then(function(data){
+    if(!data||!data.directory||sig(data.directory)===sig(DIR))return;
+    DIR=data.directory;LISTS=data.lists||{};
+    LISTS.districts=uniq((LISTS.districts||[]).concat(DIR.map(function(d){return d.district})));
+    LISTS.sectors=uniq((LISTS.sectors||[]).concat(DIR.map(function(d){return d.sector})));
+    fillFilters();render();
+    $('foot').textContent='Live from the master sheet. Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
+  }).catch(function(){});
+}
+setInterval(refresh,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 function init(data){
   DIR=data.directory||[];LISTS=data.lists||{};
   LISTS.districts=uniq((LISTS.districts||[]).concat(DIR.map(function(d){return d.district})));
   LISTS.sectors=uniq((LISTS.sectors||[]).concat(DIR.map(function(d){return d.sector})));
   fillFilters();render();
   if(location.hash.length>1)openInfo(location.hash.slice(1),true);
-  $('lead').textContent=DIR.length+' guest speakers and field-visit places across '+LISTS.districts.length+' districts, with their contacts.';
   $('foot').textContent=API?'Live from the master sheet.':'Showing the saved snapshot.';
 }
 function fillSelect(sel,vals,first){
@@ -349,6 +413,7 @@ function cardHTML(d){
    +'<p class="meta"><span>'+esc(d.district)+'</span>'+(d.sector?'<span class="tag">'+esc(d.sector)+'</span>':'')+'</p></article>';
 }
 function render(){
+  stats();
   var all=sorted(DIR.filter(matches)),shown=all.slice(0,state.limit);
   $('count').innerHTML='<span>Showing <b>'+all.length+'</b> of '+DIR.length+(anyFilter()?' <button class="clear" type="button" id="clearBtn">Clear search and filters</button>':'')+'</span>'+(all.length?'<button class="btn ghost" type="button" id="dlBtn">Download this list</button>':'');
   lastList=all;
@@ -385,7 +450,6 @@ var info=$('info');
 function row(dl,label,val){if(val)dl.insertAdjacentHTML('beforeend','<dt>'+esc(label)+'</dt><dd>'+esc(val)+'</dd>')}
 function srcText(d){
   if(d.source==='Web form')return 'Added on this page'+(d.addedBy&&d.addedBy!=='Initial load'?' by '+d.addedBy:'')+(d.added?' on '+niceDate(d.added):'')+'.';
-  if(d.source==='Sheet1')return 'From the old employer list.';
   if(d.source==='Kobo')return d.addedBy==='Auto from Kobo'&&d.added?'Added from the Kobo forms on '+niceDate(d.added)+'.':'From the Kobo forms.';
   return '';
 }
@@ -461,7 +525,7 @@ function downloadCSV(){
 var dlg=$('dlg'),form=$('form'),dupAsked=false;
 function openForm(){
   form.reset();fillBlocks();$('err').textContent='';$('dupBox').hidden=true;dupAsked=false;
-  syncType();if(!dlg.open)dlg.showModal();$('aName').focus();
+  syncType();if(!dlg.open)dlg.showModal();if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))$('aName').focus();
 }
 function syncType(){
   var v=$('aType').value==='Field Visit';
