@@ -155,71 +155,19 @@ label small{font-weight:400;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
-/* ---- design v2: plain directory look ---- */
-:root{--page:#FFFDF8;--line:#EBDFC8;--text:#3B2A1E;--ink:#4A3424;--ink-hover:#5E4330;--hover:#FFF6E2;--sel:#F7E8C6;--r:6px;--guest:#D9962B;--visit:#C4604A}
-body{background:var(--page)}
+/* ---- compact hero (old card style kept below it) ---- */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.band{background:var(--page);border-bottom:1px solid var(--line);padding:16px 0 18px}
+.band{background:var(--page);border-bottom:1px solid var(--line);padding:16px 0 20px}
 .top{margin-bottom:16px;align-items:baseline}
-.brand{font-size:21px;font-weight:700}
-.brandsub{font-size:14px;color:var(--muted);margin-left:10px}
-.btn{border-radius:var(--r);background:var(--ink);border:1px solid var(--ink);color:#FFF6E3;font-size:14.5px;padding:9px 16px}
-.btn:hover{background:var(--ink-hover)}
-.btn.ghost{background:transparent;color:var(--text);border-color:#D9C7A5}
-.btn.ghost:hover{background:var(--hover)}
+.brand{font-size:21px}
+.brandsub{font-size:14px;margin-left:10px}
 .search{max-width:none}
-.search input{border-radius:var(--r);border:1px solid #D9C7A5;box-shadow:none;padding:14px 48px 14px 16px;font-size:17px}
-.stats{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px;max-width:none}
-.stat{background:none;border:0;border-radius:0;padding:0;display:flex;align-items:baseline;gap:6px}
-.stat b{display:inline;font-size:19px;color:var(--text)}
-.stat span{display:inline;margin:0;font-size:14.5px}
-button.stat{cursor:pointer;background:none}
-button.stat:hover{background:none}
-button.stat:hover span{text-decoration:underline}
-button.stat[aria-pressed=true]{background:none}
-button.stat[aria-pressed=true] span{color:var(--text);font-weight:700;text-decoration:underline}
-.controls{padding:16px 0 4px}
-.seg{border-radius:var(--r)}
-.seg button[aria-pressed=true]{background:var(--sel)}
-select{border-radius:var(--r);padding:8px 12px}
-.count{margin:10px 0 8px}
-.grid{display:block;gap:0;padding-bottom:24px;border-top:1px solid var(--line)}
-.lhead,.card{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 190px;gap:0 16px;align-items:baseline}
-.lhead{padding:8px 10px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
-.card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;min-height:0;padding:11px 10px;flex-direction:initial;gap:0 16px}
-.card:hover{background:var(--hover);border-color:var(--line);box-shadow:none}
-.cname{display:flex;gap:8px;align-items:baseline;min-width:0}
-.card h2{font-size:16px;line-height:1.35;min-height:0;display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere}
-.new{background:none;border:1px solid #D9962B;color:#8A5A10;border-radius:4px;padding:0 6px;font-size:12px;flex:none}
-.ckind{font-size:14.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
-.ckind::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--guest);flex:none}
-.card.visit .ckind::before{background:var(--visit)}
-.cdist,.csec{font-size:14.5px}
-.csec{color:var(--muted)}
-.empty{border-radius:var(--r)}
-select{max-width:158px}
-#fSort{margin-left:auto;max-width:150px}
-.x,.numbox{border-radius:var(--r)}
-dialog{border-radius:10px}
-.f input[type=text],.f input[type=tel],.f select,.f textarea,#fixForm textarea,#fixForm input[type=text]{border-radius:var(--r);border-color:#D9C7A5}
-.grades label{border-radius:var(--r)}
-.dup{border-radius:var(--r)}
-.num{color:var(--text)}
-.toast{border-radius:var(--r)}
-@media (max-width:640px){
-  .brandsub{display:none}
-  .top{margin-bottom:12px;align-items:center}
-  .stats{display:flex;gap:2px 18px;margin-top:12px}
-  .stat b{font-size:17px}.stat span{font-size:14px}
-  .stat{padding:0}.stat:nth-child(5){grid-column:auto}
-  .search input{font-size:16px}
-  select{max-width:100%}#fSort{margin-left:0}
-  .lhead{display:none}
-  .card{display:flex;flex-wrap:wrap;gap:3px 14px;padding:12px 4px;min-height:0}
-  .cname{flex:0 0 100%}
-  .ckind,.cdist,.csec{font-size:13.5px;color:var(--muted)}
-  dialog{border-radius:12px 12px 0 0}
-}
+.search input{border-radius:8px;box-shadow:none;border-color:#E0CDA6;padding:14px 48px 14px 16px;font-size:17px}
+.stats{max-width:none;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.stat{padding:12px 16px}
+.stat b{font-size:26px}
+.stat{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+@media (max-width:640px){.top{margin-bottom:12px;align-items:center}.search input{font-size:16px}.stats{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat,.stat:nth-child(5){grid-column:auto;padding:10px 12px}.stat b{font-size:22px}.stat span{font-size:13px}.band{padding-bottom:16px}}
 </style>
 </head>
 <body>
@@ -473,10 +421,9 @@ function isNew(d){return !!(d.added&&d.addedBy&&d.addedBy!=='Initial load'&&days
 function cardHTML(d){
   var isV=d.type==='Field Visit',name=tidy(d.name);
   return '<article class="card'+(isV?' visit':'')+'" tabindex="0" role="button" data-id="'+esc(d.id)+'" aria-label="Open details for '+esc(name)+'">'
-   +'<div class="cname"><h2 title="'+esc(name)+'">'+esc(name)+'</h2>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
-   +'<span class="ckind">'+(isV?'Field visit':'Guest speaker')+'</span>'
-   +'<span class="cdist">'+esc(d.district)+'</span>'
-   +'<span class="csec">'+esc(d.sector)+'</span></article>';
+   +'<div class="ctop"><span class="kind">'+(isV?'Field visit':'Guest lecture')+'</span>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
+   +'<h2 title="'+esc(name)+'">'+esc(name)+'</h2>'
+   +'<p class="meta"><span>'+esc(d.district)+'</span>'+(d.sector?'<span class="tag">'+esc(d.sector)+'</span>':'')+'</p></article>';
 }
 function render(){
   stats();
@@ -486,7 +433,7 @@ function render(){
   var g=$('grid');
   if(!all.length){
     g.innerHTML='<div class="empty"><h2>Nothing matches yet</h2><p>Try fewer words, or clear the filters. If it should be here, add it.</p><button class="btn ghost" type="button" id="clearBtn2">Clear search and filters</button><button class="btn" type="button" id="addBtn2">Add to directory</button></div>';
-  }else g.innerHTML='<div class="lhead" aria-hidden="true"><span>Name</span><span>Type</span><span>District</span><span>Sector</span></div>'+shown.map(cardHTML).join('');
+  }else g.innerHTML=shown.map(cardHTML).join('');
   $('showMore').hidden=all.length<=shown.length;
   $('showMore').textContent='Show '+Math.min(48,all.length-shown.length)+' more';
 }
