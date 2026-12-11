@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest lecture and field visit directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#FBEED2;        /* page */
+  --card:#FFF8E6;        /* cards */
+  --line:#E9D29E;        /* borders */
+  --haldi:#F2B13A;       /* turmeric band */
+  --haldi-deep:#E39A18;
+  --kumkum:#9E3320;      /* primary action */
+  --kumkum-dark:#7F2615;
+  --chai:#37200F;        /* text */
+  --clay:#764A31;        /* secondary text */
+  --guest:#D9731A;       /* guest lecture */
+  --visit:#7B2D26;       /* field visit */
+  --radius:14px;
+  --serif:'Young Serif',Georgia,'Times New Roman',serif;
+  --sans:'Mukta','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--chai);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--kumkum);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* header band */
+.band{background:var(--haldi);border-bottom:3px solid var(--chai);padding:22px 0 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.brand{font-weight:700;font-size:18px;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--chai);background:var(--kumkum);color:#FFF3DA;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--chai);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--chai)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--chai)}
+.btn.ghost{background:transparent;color:var(--chai);box-shadow:none}
+.btn.ghost:hover{background:rgba(55,32,15,.08);transform:none}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:0 0 10px;max-width:15em}
+.lead{margin:0 0 24px;font-size:19px;max-width:38em}
+.search{position:relative;max-width:760px}
+.search input{width:100%;padding:18px 54px 18px 22px;font-size:20px;border:3px solid var(--chai);border-radius:16px;background:#FFFBF0;box-shadow:5px 5px 0 var(--chai)}
+.search input::placeholder{color:#8f6a4f}
+.search svg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:24px;height:24px;pointer-events:none}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;padding:22px 0 8px}
+.seg{display:inline-flex;border:2px solid var(--chai);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:7px 16px;cursor:pointer;font-weight:500}
+.seg button+button{border-left:2px solid var(--chai)}
+.seg button[aria-pressed=true]{background:var(--chai);color:#FFF3DA}
+select{max-width:260px;border:2px solid var(--chai);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;max-width:100%}
+.count{margin:6px 0 16px;color:var(--clay);font-size:16px}
+.count b{color:var(--chai)}
+.clear{background:none;border:0;color:var(--kumkum);font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;padding-bottom:30px;align-items:start}
+.card{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--guest);border-radius:var(--radius);padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px}
+.card.visit{border-left-color:var(--visit)}
+.kind{font-size:15px;font-weight:700;color:var(--guest)}
+.card.visit .kind{color:var(--visit)}
+.card h2{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.sub{margin:0;color:var(--clay);font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.where{margin:0;font-size:16px}
+.tag{display:inline-block;background:#F6DFA6;border-radius:8px;padding:1px 9px;font-size:14.5px;font-weight:500}
+.who{margin:2px 0 0;font-size:16px;color:var(--clay)}
+.phone{font-weight:700;font-size:19px;text-decoration:none;color:var(--kumkum);width:max-content}
+.phone:hover{text-decoration:underline}
+.nophone{color:var(--clay);font-size:16px}
+.foot{margin-top:auto;padding-top:10px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15.5px;color:var(--clay)}
+.more{white-space:nowrap;background:none;border:0;color:var(--kumkum);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+.hist{margin:0;padding:0;list-style:none;font-size:15px;border-top:1.5px dashed var(--line);padding-top:8px;display:grid;gap:4px;animation:open .18s ease-out}
+.hist li{display:grid;grid-template-columns:92px 1fr;gap:8px}
+.hist time{color:var(--clay)}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:34px 22px;text-align:center;margin-bottom:30px}
+.empty h2{font-family:var(--serif);font-weight:400;margin:0 0 6px}
+.empty .btn{margin:10px 6px 0}
+.showmore{display:block;margin:0 auto 46px}
+
+footer{border-top:2px solid var(--line);padding:22px 0 40px;color:var(--clay);font-size:15px}
+
+/* dialog form */
+dialog{border:3px solid var(--chai);border-radius:18px;background:var(--sand);color:var(--chai);padding:0;width:min(640px,94vw);max-height:92vh;box-shadow:8px 8px 0 var(--chai)}
+dialog::backdrop{background:rgba(55,32,15,.55)}
+.dlg{padding:22px 24px 24px}
+.dlg h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 4px}
+.dlg p.hint{margin:0 0 16px;color:var(--clay);font-size:16px}
+.f{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:end}
+.f .full{grid-column:1/-1}
+label{display:grid;gap:4px;font-weight:700;font-size:15.5px}
+label small{font-weight:400;color:var(--clay)}
+.f input[type=text],.f input[type=tel],.f select,.f textarea{width:100%;border:2px solid var(--chai);border-radius:10px;background:#FFFBF0;padding:9px 12px;font-weight:400}
+.f textarea{min-height:70px;resize:vertical}
+.grades{display:flex;gap:8px;flex-wrap:wrap}
+.grades label{display:inline-flex;align-items:center;gap:6px;font-weight:500;border:2px solid var(--chai);border-radius:999px;padding:4px 14px;background:#FFFBF0;cursor:pointer}
+.grades input{accent-color:var(--kumkum)}
+.err{color:var(--kumkum);font-weight:500;font-size:15px;min-height:1.2em}
+.dup{background:#F6DFA6;border:2px solid var(--chai);border-radius:10px;padding:10px 12px;font-size:16px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--chai);color:#FFF3DA;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .band{padding-bottom:26px}.top{margin-bottom:22px}
+  .f{grid-template-columns:1fr}
+  .search input{font-size:18px;padding:15px 48px 15px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <span class="brand">GL/FV Directory</span>
+      <button class="btn" id="addBtn" type="button">Add to directory</button>
+    </div>
+    <h1>Find a guest to invite or a place to visit</h1>
+    <p class="lead" id="lead">Guest speakers and field-visit places used by our schools, with contacts and who has used them.</p>
+    <form class="search" role="search" onsubmit="return false">
+      <input id="q" type="search" placeholder="Search by name, place, sector or phone" autocomplete="off" aria-label="Search the directory">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#37200F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </form>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls" role="group" aria-label="Filters">
+    <div class="seg" role="group" aria-label="Type">
+      <button type="button" data-type="" aria-pressed="true">All</button>
+      <button type="button" data-type="Guest Lecture" aria-pressed="false">Guest lectures</button>
+      <button type="button" data-type="Field Visit" aria-pressed="false">Field visits</button>
+    </div>
+    <select id="fDistrict" aria-label="District"><option value="">All districts</option></select>
+    <select id="fSector" aria-label="Sector"><option value="">All sectors</option></select>
+    <select id="fGrade" aria-label="Grade"><option value="">All grades</option></select>
+    <select id="fSort" aria-label="Sort by">
+      <option value="used">Most used</option>
+      <option value="recent">Recently used</option>
+      <option value="name">Name A to Z</option>
+      <option value="new">Newest added</option>
+    </select>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <section class="grid" id="grid" aria-label="Directory entries"></section>
+  <button class="btn ghost showmore" id="showMore" type="button" hidden>Show more</button>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form class="dlg" id="form" method="dialog" novalidate>
+    <h2 id="dlgTitle">Add to directory</h2>
+    <p class="hint">Fill in what you know. Only the first four fields are required.</p>
+    <div class="f">
+      <label class="full">Type
+        <select id="aType" required><option value="Guest Lecture">Guest speaker</option><option value="Field Visit">Place to visit</option></select>
+      </label>
+      <label class="full"><span id="aNameL">Name of the guest</span>
+        <input id="aName" type="text" required maxlength="120" autocomplete="off">
+      </label>
+      <label>District
+        <select id="aDistrict" required><option value="">Choose district</option></select>
+      </label>
+      <label>Your name
+        <input id="aBy" type="text" required maxlength="80" autocomplete="name">
+      </label>
+      <label class="full"><span id="aDetailL">Designation and expertise</span>
+        <input id="aDetail" type="text" maxlength="160">
+      </label>
+      <label>Sector
+        <select id="aSector"><option value="">Choose sector</option></select>
+      </label>
+      <label>Block <small>(taluka)</small>
+        <input id="aBlock" type="text" maxlength="60">
+      </label>
+      <label class="full">Address <small>(village or city, landmark)</small>
+        <input id="aAddress" type="text" maxlength="200">
+      </label>
+      <label>Contact person
+        <input id="aPerson" type="text" maxlength="80">
+      </label>
+      <label>Phone <small>(10 digits)</small>
+        <input id="aPhone" type="tel" inputmode="numeric" maxlength="14" autocomplete="off">
+      </label>
+      <div class="full">
+        <span style="font-weight:700;font-size:15.5px">Suitable grades</span>
+        <div class="grades" id="aGrades"></div>
+      </div>
+      <label class="full">Notes
+        <textarea id="aNotes" maxlength="300"></textarea>
+      </label>
+      <div class="hp" aria-hidden="true"><label>Website<input id="aHp" type="text" tabindex="-1" autocomplete="off"></label></div>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <div id="dupBox" class="dup" hidden></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="cancel">Cancel</button>
+      <button class="btn" type="submit" id="save">Save entry</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var CFG=window.GLFV_CONFIG||{};
+var API=(CFG.API_URL||'').trim();
+var DIR=[],EV=[],LISTS={districts:[],sectors:[]},USE={};
+var state={q:'',type:'',district:'',sector:'',grade:'',sort:'used',limit:48,open:{}};
+var $=function(id){return document.getElementById(id)};
+
+function tidy(s){return String(s==null?'':s).replace(/\s+/g,' ').replace(/[\s,;]+$/,'').trim()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtDate(iso){if(!iso)return '';var d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function keyOf(name,phone){return phone||String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function phone10(v){var d=String(v||'').replace(/\D/g,'');return d.length>=10?d.slice(-10):''}
+
+function load(){
+  var url=API?API+(API.indexOf('?')>-1?'&':'?')+'action=data':'data.json';
+  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+}
+function init(data){
+  DIR=data.directory||[];EV=data.events||[];
+  LISTS=data.lists||{};
+  LISTS.districts=uniq((LISTS.districts||[]).concat(DIR.map(function(d){return d.district})));
+  LISTS.sectors=uniq((LISTS.sectors||[]).concat(DIR.map(function(d){return d.sector})));
+  indexUse();fillFilters();render();
+  $('lead').textContent=DIR.length+' guest speakers and field-visit places across '+LISTS.districts.length+' districts, with contacts and who has used them.';
+  $('foot').textContent=(API?'Live from the master sheet. ':'Showing the saved snapshot. ')+EV.length+' guest lectures and field visits recorded.';
+}
+function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i}).sort(function(x,y){return x.localeCompare(y,'en',{numeric:true})})}
+function indexUse(){
+  USE={};
+  EV.forEach(function(e){
+    var k=e.type+'|'+e.key,u=USE[k]||(USE[k]={n:0,last:'',list:[]});
+    u.n++;u.list.push(e);if(e.date&&e.date>u.last)u.last=e.date;
+  });
+  Object.keys(USE).forEach(function(k){USE[k].list.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')})});
+}
+function use(d){return USE[d.type+'|'+d.key]||{n:0,last:'',list:[]}}
+
+function fillSelect(sel,vals,first){
+  var cur=sel.value;sel.innerHTML=first?'<option value="">'+first+'</option>':'';
+  vals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)});
+  sel.value=cur;
+}
+function fillFilters(){
+  fillSelect($('fDistrict'),LISTS.districts,'All districts');
+  fillSelect($('fSector'),LISTS.sectors,'All sectors');
+  fillSelect($('fGrade'),['6','7','8','9','10'].map(function(g){return g}),'All grades');
+  Array.prototype.forEach.call($('fGrade').options,function(o){if(o.value)o.textContent='Grade '+o.value});
+  fillSelect($('aDistrict'),LISTS.districts,'Choose district');
+  fillSelect($('aSector'),LISTS.sectors,'Choose sector');
+  var g=$('aGrades');g.innerHTML='';
+  ['6','7','8','9','10'].forEach(function(n){g.insertAdjacentHTML('beforeend','<label><input type="checkbox" value="'+n+'">Grade '+n+'</label>')});
+}
+
+function matches(d){
+  if(state.type&&d.type!==state.type)return false;
+  if(state.district&&d.district!==state.district)return false;
+  if(state.sector&&d.sector!==state.sector)return false;
+  if(state.grade&&(d.grades||'').split(/,\s*/).indexOf(state.grade)<0)return false;
+  if(state.q){
+    var hay=(d.name+' '+d.detail+' '+d.sector+' '+d.district+' '+d.block+' '+d.address+' '+d.person+' '+d.phone+' '+d.notes).toLowerCase();
+    var t=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for(var i=0;i<t.length;i++){if(hay.indexOf(t[i])<0)return false}
+  }
+  return true;
+}
+function sorted(list){
+  var s=state.sort,a=list.slice();
+  if(s==='name')a.sort(function(x,y){return x.name.localeCompare(y.name,'en',{sensitivity:'base'})});
+  else if(s==='recent')a.sort(function(x,y){return (use(y).last||'').localeCompare(use(x).last||'')});
+  else if(s==='new')a.sort(function(x,y){return y.id.localeCompare(x.id)});
+  else a.sort(function(x,y){return use(y).n-use(x).n||x.name.localeCompare(y.name,'en',{sensitivity:'base'})});
+  return a;
+}
+function anyFilter(){return state.q||state.type||state.district||state.sector||state.grade}
+
+function cardHTML(d){
+  var u=use(d),isV=d.type==='Field Visit',open=!!state.open[d.id];
+  var sub=tidy(isV?(d.address||d.detail):(d.detail));
+  var where=[d.block?d.block+' block':'',d.district].filter(Boolean).join(', ');
+  var h='<article class="card'+(isV?' visit':'')+'">';
+  h+='<div class="kind">'+(isV?'Field visit':'Guest lecture')+'</div>';
+  h+='<h2>'+esc(tidy(d.name))+'</h2>';
+  if(sub)h+='<p class="sub" title="'+esc(sub)+'">'+esc(sub)+'</p>';
+  h+='<p class="where">'+esc(where)+(d.sector?(where?'  ':'')+'<span class="tag">'+esc(d.sector.replace(/^P\d\.\s*/,''))+'</span>':'')+'</p>';
+  if(d.person)h+='<p class="who">Contact: '+esc(d.person)+'</p>';
+  h+=d.phone?'<a class="phone" href="tel:'+esc(d.phone)+'">'+esc(d.phone)+'</a>':'<span class="nophone">No phone number yet</span>';
+  if(d.notes)h+='<p class="who">'+esc(d.notes)+'</p>';
+  h+='<div class="foot"><span>'+(u.n?'Used '+u.n+(u.n===1?' time':' times')+', last '+esc(fmtDate(u.last)):'Not used yet')+'</span>';
+  if(u.n)h+='<button class="more" type="button" data-id="'+esc(d.id)+'" aria-expanded="'+open+'">'+(open?'Hide':'Who used it')+'</button>';
+  h+='</div>';
+  if(open&&u.n){
+    h+='<ul class="hist">'+u.list.slice(0,12).map(function(e){return '<li><time>'+esc(fmtDate(e.date)||'No date')+'</time><span>'+esc(e.school||'School not recorded')+(e.grade?', Grade '+esc(e.grade):'')+'</span></li>'}).join('')+(u.list.length>12?'<li><span></span><span>and '+(u.list.length-12)+' more</span></li>':'')+'</ul>';
+  }
+  return h+'</article>';
+}
+function render(){
+  var all=sorted(DIR.filter(matches)),shown=all.slice(0,state.limit);
+  var c=$('count');
+  c.innerHTML='Showing <b>'+all.length+'</b> of '+DIR.length+(anyFilter()?' <button class="clear" type="button" id="clearBtn">Clear search and filters</button>':'');
+  var g=$('grid');
+  if(!all.length){
+    g.innerHTML='<div class="empty" style="grid-column:1/-1"><h2>Nothing matches yet</h2><p>Try fewer words, or clear the filters. If it should be here, add it.</p><button class="btn ghost" type="button" id="clearBtn2">Clear search and filters</button><button class="btn" type="button" id="addBtn2">Add to directory</button></div>';
+  }else g.innerHTML=shown.map(cardHTML).join('');
+  $('showMore').hidden=all.length<=shown.length;
+  $('showMore').textContent='Show '+Math.min(48,all.length-shown.length)+' more';
+}
+function clearAll(){state.q='';state.type='';state.district='';state.sector='';state.grade='';state.limit=48;
+  $('q').value='';$('fDistrict').value='';$('fSector').value='';$('fGrade').value='';syncSeg();render()}
+function syncSeg(){Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-type')===state.type))})}
+
+/* events */
+var qt;$('q').addEventListener('input',function(e){clearTimeout(qt);var v=e.target.value.trim();qt=setTimeout(function(){state.q=v;state.limit=48;render()},120)});
+document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.type=b.getAttribute('data-type');state.limit=48;syncSeg();render()});
+[['fDistrict','district'],['fSector','sector'],['fGrade','grade'],['fSort','sort']].forEach(function(p){$(p[0]).addEventListener('change',function(e){state[p[1]]=e.target.value;state.limit=48;render()})});
+$('showMore').addEventListener('click',function(){state.limit+=48;render()});
+document.addEventListener('click',function(e){
+  var m=e.target.closest('.more');
+  if(m){var id=m.getAttribute('data-id');state.open[id]=!state.open[id];render();var nb=document.querySelector('.more[data-id="'+id+'"]');if(nb)nb.focus();return}
+  if(e.target.id==='clearBtn'||e.target.id==='clearBtn2')clearAll();
+  if(e.target.id==='addBtn2')openForm();
+});
+
+/* add form */
+var dlg=$('dlg'),form=$('form');
+function openForm(){
+  form.reset();$('err').textContent='';$('dupBox').hidden=true;dupAsked=false;
+  syncType();if(!dlg.open)dlg.showModal();$('aName').focus();
+}
+function syncType(){
+  var v=$('aType').value==='Field Visit';
+  $('aNameL').textContent=v?'Name of the place':'Name of the guest';
+  $('aDetailL').textContent=v?'What kind of place is it':'Designation and expertise';
+}
+$('addBtn').addEventListener('click',openForm);
+$('aType').addEventListener('change',syncType);
+$('cancel').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+var dupAsked=false;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},3800)}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var err=$('err');err.textContent='';
+  var type=$('aType').value,name=$('aName').value.trim(),district=$('aDistrict').value,by=$('aBy').value.trim(),ph=$('aPhone').value.trim();
+  if(!name){err.textContent='Enter the name.';$('aName').focus();return}
+  if(!district){err.textContent='Choose a district.';$('aDistrict').focus();return}
+  if(!by){err.textContent='Enter your name so we know who added this.';$('aBy').focus();return}
+  var p=phone10(ph);
+  if(ph&&!p){err.textContent='Phone number needs 10 digits.';$('aPhone').focus();return}
+  var grades=Array.prototype.map.call(document.querySelectorAll('#aGrades input:checked'),function(i){return i.value}).join(', ');
+  var k=keyOf(name,p);
+  var dup=DIR.filter(function(d){return d.type===type&&d.key===k})[0];
+  if(dup&&!dupAsked){
+    var b=$('dupBox');b.hidden=false;
+    b.innerHTML='<b>This looks like an entry that already exists:</b> '+esc(dup.name)+(dup.phone?' ('+esc(dup.phone)+')':'')+', '+esc(dup.district)+'. Choose Save entry again to add it anyway, or Cancel.';
+    dupAsked=true;return;
+  }
+  var entry={type:type,name:name,detail:$('aDetail').value.trim(),sector:$('aSector').value,notes:$('aNotes').value.trim(),district:district,block:$('aBlock').value.trim(),
+    address:$('aAddress').value.trim(),person:$('aPerson').value.trim(),phone:p,grades:grades,addedBy:by,hp:$('aHp').value};
+  var save=$('save');save.disabled=true;save.textContent='Saving';
+  var done=function(saved){
+    save.disabled=false;save.textContent='Save entry';
+    var row={id:saved&&saved.id||('N-'+Date.now()),type:type,name:name,detail:entry.detail,sector:entry.sector,notes:entry.notes,district:district,block:entry.block,address:entry.address,person:entry.person,phone:p,grades:grades,key:k};
+    DIR.unshift(row);indexUse();state.limit=48;render();dlg.close();
+    toast(API?'Added '+name+' to the directory':'Added on this page only. Connect the sheet to keep new entries.');
+  };
+  if(!API){done();return}
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(entry)})
+   .then(function(r){return r.json()})
+   .then(function(j){if(!j||!j.ok){throw new Error(j&&j.error||'failed')}done(j)})
+   .catch(function(){save.disabled=false;save.textContent='Save entry';err.textContent='Could not save. Check your internet connection and try again.'});
+});
+
+load().then(init).catch(function(){
+  $('grid').innerHTML='<div class="empty" style="grid-column:1/-1"><h2>The directory did not load</h2><p>Check your internet connection and refresh the page.</p></div>';
+});
+})();
+</script>
+</body>
+</html>
