@@ -22,6 +22,7 @@
   --font:Arial,'Helvetica Neue',Helvetica,'Noto Sans Devanagari','Mangal',sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -40,7 +41,7 @@ h1{font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 
 .lead{margin:0 0 22px;font-size:17px;color:var(--muted);max-width:38em}
 .search{position:relative;max-width:720px}
 .search input{width:100%;padding:16px 52px 16px 20px;font-size:18px;border:1px solid #E5D0A2;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(168,120,40,.08)}
-.search input::placeholder{color:#A38E7B}
+.search input::placeholder{color:#8A7461}
 .search svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;pointer-events:none}
 
 /* controls */
@@ -50,24 +51,22 @@ h1{font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--btn);font-weight:700}
 select{max-width:240px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
-.count{margin:8px 0 16px;color:var(--muted);font-size:15px}
+.count{margin:8px 0 16px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.count .btn{padding:6px 16px;font-size:14.5px}
 .count b{color:var(--text)}
 .clear{background:none;border:0;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 8px}
 
-/* cards: same height per row, same positions */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:28px}
-.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--guest);border-radius:var(--radius);padding:16px 18px 16px;display:flex;flex-direction:column;gap:6px}
+/* cards: compact, same height */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--guest);border-radius:var(--radius);padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:border-color .12s,box-shadow .12s;min-height:136px}
 .card.visit{border-top-color:var(--visit)}
+.card:hover{border-color:#E3C98D;box-shadow:0 3px 12px rgba(168,120,40,.10)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:22px}
 .kind{font-size:13.5px;font-weight:700;color:var(--muted)}
+.new{background:var(--btn);border-radius:999px;padding:0 10px;font-size:12.5px;font-weight:700}
 .card h2{font-size:18px;line-height:1.3;font-weight:700;margin:0;min-height:2.6em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sub{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{margin:2px 0 0;font-size:15px;min-height:28px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.tag{background:var(--tag);border-radius:8px;padding:1px 9px;font-size:13.5px}
-.who{margin:0;font-size:14.5px;color:var(--muted);min-height:1.45em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.phone,.nophone{display:block;line-height:1.5}
-.phone{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-weight:700;font-size:17px;text-decoration:none;color:var(--accent)}
-.phone:hover{text-decoration:underline}
-.nophone{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);color:#9B8572;font-size:17px}
+.meta{margin:auto 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:var(--muted)}
+.tag{background:var(--tag);border-radius:8px;padding:1px 9px;font-size:13.5px;color:var(--text)}
 .empty{border:1px dashed #E5D0A2;border-radius:var(--radius);padding:32px 22px;text-align:center;margin-bottom:28px;grid-column:1/-1}
 .empty h2{margin:0 0 6px;font-size:20px}
 .empty p{margin:0 0 10px;color:var(--muted)}
@@ -98,7 +97,30 @@ label small{font-weight:400;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#43301F;color:#FFF6E3;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* details panel */
+#info{width:min(560px,94vw)}
+.info{padding:22px 24px 22px;position:relative}
+.x{position:absolute;right:14px;top:12px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
+.x:hover{background:#FFF6E3}
+.ikind{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--muted);margin:0 40px 2px 0}
+.info h2{font-size:24px;line-height:1.25;margin:0 40px 14px 0;overflow-wrap:anywhere}
+.numbox{background:var(--band);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.num{font-size:30px;font-weight:700;letter-spacing:.02em;color:var(--accent);margin-bottom:10px}
+.num.none{font-size:17px;font-weight:400;color:var(--muted);letter-spacing:0;margin:0}
+.nbtns{display:flex;gap:8px;flex-wrap:wrap}
+.nbtns .btn{text-decoration:none;padding:8px 16px}
+.about{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:0 0 14px;font-size:15.5px}
+.about dt{color:var(--muted)}
+.about dd{margin:0;overflow-wrap:anywhere}
+.ifoot{font-size:14px;color:var(--muted);margin-bottom:14px}
+.iactions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.iactions .btn{text-decoration:none;padding:8px 16px;font-size:15px}
+#fixForm{margin-top:14px;display:grid;gap:10px}
+#fixForm textarea,#fixForm input[type=text]{width:100%;border:1px solid #E5D0A2;border-radius:10px;background:#fff;padding:9px 12px;font-size:16px}
+#fixForm textarea{min-height:84px;resize:vertical}
+
 @media (max-width:640px){
+  .about{grid-template-columns:1fr;gap:0 0}.about dd{margin-bottom:8px}
   .band{padding-bottom:26px}.top{margin-bottom:22px}
   .f{grid-template-columns:1fr}
   .search input{font-size:16px;padding:14px 46px 14px 16px}
@@ -132,6 +154,7 @@ label small{font-weight:400;color:var(--muted)}
       <button type="button" data-type="Field Visit" aria-pressed="false">Field visits</button>
     </div>
     <select id="fDistrict" aria-label="District"><option value="">All districts</option></select>
+    <select id="fBlock" aria-label="Block"><option value="">All blocks</option></select>
     <select id="fSector" aria-label="Sector"><option value="">All sectors</option></select>
     <select id="fGrade" aria-label="Grade"><option value="">All grades</option></select>
     <select id="fSort" aria-label="Sort by">
@@ -145,6 +168,43 @@ label small{font-weight:400;color:var(--muted)}
 </main>
 
 <footer><div class="wrap" id="foot"></div></footer>
+
+<dialog id="info" aria-labelledby="iName">
+  <div class="info">
+    <button class="x" id="iClose" type="button" aria-label="Close">&times;</button>
+    <div class="ikind"><span id="iKind"></span><span class="new" id="iNew" hidden>New</span></div>
+    <h2 id="iName"></h2>
+    <div class="numbox">
+      <div class="num" id="iPhone"></div>
+      <div class="nbtns" id="iBtns">
+        <a class="btn" id="iCall">Call</a>
+        <button class="btn ghost" id="iCopy" type="button">Copy number</button>
+        <a class="btn ghost" id="iWa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <dl class="about" id="iAbout"></dl>
+    <div class="ifoot" id="iFoot"></div>
+    <div class="iactions">
+      <a class="btn ghost" id="iMap" target="_blank" rel="noopener">Open in Maps</a>
+      <button class="btn ghost" id="iLink" type="button">Copy link</button>
+      <button class="btn ghost" id="iFix" type="button">Suggest a fix</button>
+    </div>
+    <form id="fixForm" hidden novalidate>
+      <label>What should be corrected?
+        <textarea id="fxNote" maxlength="600"></textarea>
+      </label>
+      <label>Your name
+        <input id="fxBy" type="text" maxlength="80" autocomplete="name">
+      </label>
+      <div class="hp" aria-hidden="true"><label>Website<input id="fxHp" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="err" id="fxErr" role="alert"></div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn ghost" type="button" id="fxCancel">Cancel</button>
+        <button class="btn" type="submit" id="fxSend">Send suggestion</button>
+      </div>
+    </form>
+  </div>
+</dialog>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form class="dlg" id="form" method="dialog" novalidate>
@@ -170,7 +230,7 @@ label small{font-weight:400;color:var(--muted)}
         <select id="aSector"><option value="">Choose sector</option></select>
       </label>
       <label><span>Block <small>(taluka)</small></span>
-        <input id="aBlock" type="text" maxlength="60">
+        <select id="aBlock"><option value="">Choose district first</option></select>
       </label>
       <label class="full"><span>Address <small>(village or city, landmark)</small></span>
         <input id="aAddress" type="text" maxlength="200">
@@ -207,7 +267,8 @@ label small{font-weight:400;color:var(--muted)}
 var CFG=window.GLFV_CONFIG||{};
 var API=(CFG.API_URL||'').trim();
 var DIR=[],LISTS={districts:[],sectors:[]};
-var state={q:'',type:'',district:'',sector:'',grade:'',sort:'name',limit:48};
+var state={q:'',type:'',district:'',block:'',sector:'',grade:'',sort:'name',limit:48};
+var CUR=null,lastList=[];
 var $=function(id){return document.getElementById(id)};
 
 function tidy(s){return String(s==null?'':s).replace(/\s+/g,' ').replace(/[\s,;]+$/,'').trim()}
@@ -225,6 +286,7 @@ function init(data){
   LISTS.districts=uniq((LISTS.districts||[]).concat(DIR.map(function(d){return d.district})));
   LISTS.sectors=uniq((LISTS.sectors||[]).concat(DIR.map(function(d){return d.sector})));
   fillFilters();render();
+  if(location.hash.length>1)openInfo(location.hash.slice(1),true);
   $('lead').textContent=DIR.length+' guest speakers and field-visit places across '+LISTS.districts.length+' districts, with their contacts.';
   $('foot').textContent=API?'Live from the master sheet.':'Showing the saved snapshot.';
 }
@@ -236,17 +298,30 @@ function fillSelect(sel,vals,first){
 function fillFilters(){
   fillSelect($('fDistrict'),LISTS.districts,'All districts');
   fillSelect($('fSector'),LISTS.sectors,'All sectors');
+  fillBlockFilter();
   fillSelect($('fGrade'),['6','7','8','9','10'],'All grades');
   Array.prototype.forEach.call($('fGrade').options,function(o){if(o.value)o.textContent='Grade '+o.value});
   fillSelect($('aDistrict'),LISTS.districts,'Choose district');
   fillSelect($('aSector'),LISTS.sectors,'Choose sector');
+  fillBlocks();
   var g=$('aGrades');g.innerHTML='';
   ['6','7','8','9','10'].forEach(function(n){g.insertAdjacentHTML('beforeend','<label><input type="checkbox" value="'+n+'">Grade '+n+'</label>')});
 }
 
+function fillBlockFilter(){
+  var list=state.district&&LISTS.blocks&&LISTS.blocks[state.district]?LISTS.blocks[state.district]:uniq(DIR.map(function(d){return d.block}));
+  fillSelect($('fBlock'),list,'All blocks');
+  $('fBlock').value=state.block||'';
+}
+function fillBlocks(){
+  var d=$('aDistrict').value,list=(LISTS.blocks&&LISTS.blocks[d])||[];
+  fillSelect($('aBlock'),list,d?(list.length?'Choose block (optional)':'No blocks listed'):'Choose district first');
+  $('aBlock').value='';
+}
 function matches(d){
   if(state.type&&d.type!==state.type)return false;
   if(state.district&&d.district!==state.district)return false;
+  if(state.block&&d.block!==state.block)return false;
   if(state.sector&&d.sector!==state.sector)return false;
   if(state.grade&&(d.grades||'').split(/,\s*/).indexOf(state.grade)<0)return false;
   if(state.q){
@@ -262,24 +337,21 @@ function sorted(list){
   else a.sort(function(x,y){return tidy(x.name).localeCompare(tidy(y.name),'en',{sensitivity:'base'})});
   return a;
 }
-function anyFilter(){return state.q||state.type||state.district||state.sector||state.grade}
+function anyFilter(){return state.q||state.type||state.district||state.block||state.sector||state.grade}
 
+function daysSince(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?9999:(Date.now()-d.getTime())/86400000}
+function isNew(d){return !!(d.added&&d.addedBy&&d.addedBy!=='Initial load'&&daysSince(d.added)<=30)}
 function cardHTML(d){
-  var isV=d.type==='Field Visit';
-  var sub=tidy(isV?(d.address||d.detail):d.detail);
-  var where=[d.block?d.block+' block':'',d.district].filter(Boolean).join(', ');
-  var h='<article class="card'+(isV?' visit':'')+'">';
-  h+='<div class="kind">'+(isV?'Field visit':'Guest lecture')+'</div>';
-  h+='<h2 title="'+esc(tidy(d.name))+'">'+esc(tidy(d.name))+'</h2>';
-  h+='<p class="sub" title="'+esc(sub)+'">'+esc(sub)+'</p>';
-  h+='<p class="meta"><span>'+esc(where)+'</span>'+(d.sector?'<span class="tag">'+esc(d.sector)+'</span>':'')+'</p>';
-  h+='<p class="who">'+(d.person?'Contact: '+esc(tidy(d.person)):'')+'</p>';
-  h+=d.phone?'<a class="phone" href="tel:'+esc(d.phone)+'">'+esc(d.phone)+'</a>':'<span class="nophone">No phone number yet</span>';
-  return h+'</article>';
+  var isV=d.type==='Field Visit',name=tidy(d.name);
+  return '<article class="card'+(isV?' visit':'')+'" tabindex="0" role="button" data-id="'+esc(d.id)+'" aria-label="Open details for '+esc(name)+'">'
+   +'<div class="ctop"><span class="kind">'+(isV?'Field visit':'Guest lecture')+'</span>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
+   +'<h2 title="'+esc(name)+'">'+esc(name)+'</h2>'
+   +'<p class="meta"><span>'+esc(d.district)+'</span>'+(d.sector?'<span class="tag">'+esc(d.sector)+'</span>':'')+'</p></article>';
 }
 function render(){
   var all=sorted(DIR.filter(matches)),shown=all.slice(0,state.limit);
-  $('count').innerHTML='Showing <b>'+all.length+'</b> of '+DIR.length+(anyFilter()?' <button class="clear" type="button" id="clearBtn">Clear search and filters</button>':'');
+  $('count').innerHTML='<span>Showing <b>'+all.length+'</b> of '+DIR.length+(anyFilter()?' <button class="clear" type="button" id="clearBtn">Clear search and filters</button>':'')+'</span>'+(all.length?'<button class="btn ghost" type="button" id="dlBtn">Download this list</button>':'');
+  lastList=all;
   var g=$('grid');
   if(!all.length){
     g.innerHTML='<div class="empty"><h2>Nothing matches yet</h2><p>Try fewer words, or clear the filters. If it should be here, add it.</p><button class="btn ghost" type="button" id="clearBtn2">Clear search and filters</button><button class="btn" type="button" id="addBtn2">Add to directory</button></div>';
@@ -287,24 +359,108 @@ function render(){
   $('showMore').hidden=all.length<=shown.length;
   $('showMore').textContent='Show '+Math.min(48,all.length-shown.length)+' more';
 }
-function clearAll(){state.q='';state.type='';state.district='';state.sector='';state.grade='';state.limit=48;
-  $('q').value='';$('fDistrict').value='';$('fSector').value='';$('fGrade').value='';syncSeg();render()}
+function clearAll(){state.q='';state.type='';state.district='';state.block='';state.sector='';state.grade='';state.limit=48;
+  $('q').value='';$('fDistrict').value='';fillBlockFilter();$('fSector').value='';$('fGrade').value='';syncSeg();render()}
 function syncSeg(){Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-type')===state.type))})}
 
 /* events */
 var qt;$('q').addEventListener('input',function(e){clearTimeout(qt);var v=e.target.value.trim();qt=setTimeout(function(){state.q=v;state.limit=48;render()},120)});
 document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.type=b.getAttribute('data-type');state.limit=48;syncSeg();render()});
-[['fDistrict','district'],['fSector','sector'],['fGrade','grade'],['fSort','sort']].forEach(function(p){$(p[0]).addEventListener('change',function(e){state[p[1]]=e.target.value;state.limit=48;render()})});
+[['fDistrict','district'],['fBlock','block'],['fSector','sector'],['fGrade','grade'],['fSort','sort']].forEach(function(p){$(p[0]).addEventListener('change',function(e){state[p[1]]=e.target.value;state.limit=48;render()})});
+$('fDistrict').addEventListener('change',function(){state.block='';fillBlockFilter();render()});
 $('showMore').addEventListener('click',function(){state.limit+=48;render()});
 document.addEventListener('click',function(e){
+  var c=e.target.closest('.card');if(c){openInfo(c.getAttribute('data-id'));return}
+  if(e.target.id==='dlBtn')downloadCSV();
   if(e.target.id==='clearBtn'||e.target.id==='clearBtn2')clearAll();
   if(e.target.id==='addBtn2')openForm();
 });
 
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')){e.preventDefault();openInfo(e.target.getAttribute('data-id'))}
+});
+
+/* details panel */
+var info=$('info');
+function row(dl,label,val){if(val)dl.insertAdjacentHTML('beforeend','<dt>'+esc(label)+'</dt><dd>'+esc(val)+'</dd>')}
+function srcText(d){
+  if(d.source==='Web form')return 'Added on this page'+(d.addedBy&&d.addedBy!=='Initial load'?' by '+d.addedBy:'')+(d.added?' on '+niceDate(d.added):'')+'.';
+  if(d.source==='Sheet1')return 'From the old employer list.';
+  if(d.source==='Kobo')return d.addedBy==='Auto from Kobo'&&d.added?'Added from the Kobo forms on '+niceDate(d.added)+'.':'From the Kobo forms.';
+  return '';
+}
+function niceDate(iso){var x=new Date(iso+'T00:00:00');return isNaN(x)?iso:x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function openInfo(id,fromHash){
+  var d=DIR.filter(function(x){return x.id===id})[0];if(!d)return;
+  CUR=d;var isV=d.type==='Field Visit',name=tidy(d.name);
+  $('iKind').textContent=isV?'Field visit':'Guest lecture';
+  $('iNew').hidden=!isNew(d);
+  $('iName').textContent=name;
+  var ph=$('iPhone');
+  if(d.phone){ph.className='num';ph.textContent=d.phone;$('iBtns').hidden=false;
+    $('iCall').href='tel:'+d.phone;
+    var wa=/^[6-9]/.test(d.phone);$('iWa').hidden=!wa;if(wa)$('iWa').href='https://wa.me/91'+d.phone;}
+  else{ph.className='num none';ph.textContent='No phone number yet';$('iBtns').hidden=true}
+  var dl=$('iAbout');dl.innerHTML='';
+  row(dl,isV?'Kind of place':'Designation',tidy(d.detail));
+  row(dl,'Contact person',tidy(d.person));
+  row(dl,'Address',tidy(d.address));
+  row(dl,'District',d.district);
+  row(dl,'Block',d.block);
+  row(dl,'Sector',d.sector);
+  row(dl,'Used for grades',d.grades?d.grades.split(/,\s*/).map(function(g){return 'Grade '+g}).join(', '):'');
+  row(dl,'Notes',tidy(d.notes));
+  $('iFoot').textContent=srcText(d);
+  var q=[name,tidy(d.address),d.block,d.district,'Maharashtra'].filter(Boolean).join(', ');
+  var m=$('iMap');m.hidden=!(isV||d.address);m.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+  $('fixForm').hidden=true;$('fxErr').textContent='';$('fxNote').value='';
+  if(!info.open)info.showModal();
+  if(!fromHash&&location.hash!=='#'+id)history.replaceState(null,'',location.pathname+location.search+'#'+id);
+}
+function closeInfo(){if(info.open)info.close()}
+info.addEventListener('close',function(){CUR=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+info.addEventListener('click',function(e){if(e.target===info)closeInfo()});
+$('iClose').addEventListener('click',closeInfo);
+function copyText(txt,msg){
+  var done=function(){toast(msg)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt,done)})}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,cb){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');cb()}catch(e){toast('Could not copy. Select the number and copy it by hand.')}document.body.removeChild(t)}
+$('iCopy').addEventListener('click',function(){if(CUR)copyText(CUR.phone,'Number copied')});
+$('iLink').addEventListener('click',function(){if(CUR)copyText(location.origin+location.pathname+location.search+'#'+CUR.id,'Link copied')});
+$('iFix').addEventListener('click',function(){var f=$('fixForm');f.hidden=!f.hidden;if(!f.hidden)$('fxNote').focus()});
+$('fxCancel').addEventListener('click',function(){$('fixForm').hidden=true});
+$('fixForm').addEventListener('submit',function(e){
+  e.preventDefault();var err=$('fxErr');err.textContent='';
+  var note=$('fxNote').value.trim(),by=$('fxBy').value.trim();
+  if(!note){err.textContent='Write what should be corrected.';$('fxNote').focus();return}
+  if(!by){err.textContent='Enter your name.';$('fxBy').focus();return}
+  if(!API){err.textContent='Suggestions need the sheet connection. Add the web app URL in config.js first.';return}
+  var btn=$('fxSend');btn.disabled=true;btn.textContent='Sending';
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'fix',id:CUR.id,note:note,by:by,hp:$('fxHp').value})})
+   .then(function(r){return r.json()})
+   .then(function(j){btn.disabled=false;btn.textContent='Send suggestion';if(!j||!j.ok)throw new Error(j&&j.error||'failed');$('fixForm').hidden=true;$('fxNote').value='';toast('Thanks. Your suggestion was sent.')})
+   .catch(function(){btn.disabled=false;btn.textContent='Send suggestion';err.textContent='Could not send. Check your internet connection and try again.'});
+});
+window.addEventListener('hashchange',function(){var id=location.hash.slice(1);if(id)openInfo(id,true);else closeInfo()});
+
+/* download */
+function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function downloadCSV(){
+  var H=['Entry ID','Type','Name','Designation or kind of place','Sector','District','Block','Address','Contact person','Phone','Grades','Notes'];
+  var rows=lastList.map(function(d){return [d.id,d.type,tidy(d.name),tidy(d.detail),d.sector,d.district,d.block,tidy(d.address),tidy(d.person),d.phone,d.grades,tidy(d.notes)]});
+  var csv='\uFEFF'+[H].concat(rows).map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='glfv-directory-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast('Downloaded '+rows.length+' entries');
+}
+
 /* add form */
 var dlg=$('dlg'),form=$('form'),dupAsked=false;
 function openForm(){
-  form.reset();$('err').textContent='';$('dupBox').hidden=true;dupAsked=false;
+  form.reset();fillBlocks();$('err').textContent='';$('dupBox').hidden=true;dupAsked=false;
   syncType();if(!dlg.open)dlg.showModal();$('aName').focus();
 }
 function syncType(){
@@ -314,6 +470,7 @@ function syncType(){
 }
 $('addBtn').addEventListener('click',openForm);
 $('aType').addEventListener('change',syncType);
+$('aDistrict').addEventListener('change',fillBlocks);
 $('cancel').addEventListener('click',function(){dlg.close()});
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},3800)}
@@ -339,7 +496,7 @@ form.addEventListener('submit',function(e){
   var save=$('save');save.disabled=true;save.textContent='Saving';
   var done=function(saved){
     save.disabled=false;save.textContent='Save entry';
-    DIR.unshift({id:saved&&saved.id||('N-'+Date.now()),type:type,name:name,detail:entry.detail,sector:entry.sector,notes:entry.notes,district:district,block:entry.block,address:entry.address,person:entry.person,phone:p,grades:grades,key:k});
+    DIR.unshift({source:'Web form',addedBy:by,added:new Date().toISOString().slice(0,10),id:saved&&saved.id||('N-'+Date.now()),type:type,name:name,detail:entry.detail,sector:entry.sector,notes:entry.notes,district:district,block:entry.block,address:entry.address,person:entry.person,phone:p,grades:grades,key:k});
     state.limit=48;render();dlg.close();
     toast(API?'Added '+name+' to the directory':'Added on this page only. Connect the sheet to keep new entries.');
   };
