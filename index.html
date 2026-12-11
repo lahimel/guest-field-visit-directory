@@ -450,7 +450,6 @@ var info=$('info');
 function row(dl,label,val){if(val)dl.insertAdjacentHTML('beforeend','<dt>'+esc(label)+'</dt><dd>'+esc(val)+'</dd>')}
 function srcText(d){
   if(d.source==='Web form')return 'Added on this page'+(d.addedBy&&d.addedBy!=='Initial load'?' by '+d.addedBy:'')+(d.added?' on '+niceDate(d.added):'')+'.';
-  if(d.source==='Kobo')return d.addedBy==='Auto from Kobo'&&d.added?'Added from the Kobo forms on '+niceDate(d.added)+'.':'From the Kobo forms.';
   return '';
 }
 function niceDate(iso){var x=new Date(iso+'T00:00:00');return isNaN(x)?iso:x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
