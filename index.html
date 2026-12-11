@@ -4,116 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guest lecture and field visit directory</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
 :root{
-  --sand:#FBEED2;        /* page */
-  --card:#FFF8E6;        /* cards */
-  --line:#E9D29E;        /* borders */
-  --haldi:#F2B13A;       /* turmeric band */
-  --haldi-deep:#E39A18;
-  --kumkum:#9E3320;      /* primary action */
-  --kumkum-dark:#7F2615;
-  --chai:#37200F;        /* text */
-  --clay:#764A31;        /* secondary text */
-  --guest:#D9731A;       /* guest lecture */
-  --visit:#7B2D26;       /* field visit */
+  --page:#FFFCF5;        /* page */
+  --band:#FFF1D0;        /* header band */
+  --card:#FFFFFF;
+  --line:#F0E2C4;        /* borders */
+  --text:#43301F;
+  --muted:#7A614E;
+  --accent:#A8472C;      /* links and phone numbers */
+  --btn:#FBD38D;         /* buttons */
+  --btn-hover:#F8C671;
+  --tag:#FFF0D2;
+  --guest:#F2A65A;       /* guest lecture bar */
+  --visit:#D9897A;       /* field visit bar */
   --radius:14px;
-  --serif:'Young Serif',Georgia,'Times New Roman',serif;
-  --sans:'Mukta','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font:Arial,'Helvetica Neue',Helvetica,'Noto Sans Devanagari','Mangal',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:var(--chai);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--kumkum);outline-offset:2px}
+:focus-visible{outline:3px solid #C9772F;outline-offset:2px}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 
-/* header band */
-.band{background:var(--haldi);border-bottom:3px solid var(--chai);padding:22px 0 34px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
-.brand{font-weight:700;font-size:18px;letter-spacing:.01em}
-.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--chai);background:var(--kumkum);color:#FFF3DA;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--chai);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--chai)}
-.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--chai)}
-.btn.ghost{background:transparent;color:var(--chai);box-shadow:none}
-.btn.ghost:hover{background:rgba(55,32,15,.08);transform:none}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:0 0 10px;max-width:15em}
-.lead{margin:0 0 24px;font-size:19px;max-width:38em}
-.search{position:relative;max-width:760px}
-.search input{width:100%;padding:18px 54px 18px 22px;font-size:20px;border:3px solid var(--chai);border-radius:16px;background:#FFFBF0;box-shadow:5px 5px 0 var(--chai)}
-.search input::placeholder{color:#8f6a4f}
-.search svg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:24px;height:24px;pointer-events:none}
+/* header */
+.band{background:var(--band);border-bottom:1px solid var(--line);padding:20px 0 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+.brand{font-weight:700;font-size:17px}
+.btn{display:inline-flex;align-items:center;border:1px solid #E9B968;background:var(--btn);color:var(--text);padding:9px 20px;border-radius:999px;font-weight:700;cursor:pointer;transition:background .12s}
+.btn:hover{background:var(--btn-hover)}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.ghost:hover{background:#FFF6E3}
+h1{font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 10px;max-width:16em;letter-spacing:-.01em}
+.lead{margin:0 0 22px;font-size:17px;color:var(--muted);max-width:38em}
+.search{position:relative;max-width:720px}
+.search input{width:100%;padding:16px 52px 16px 20px;font-size:18px;border:1px solid #E5D0A2;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(168,120,40,.08)}
+.search input::placeholder{color:#A38E7B}
+.search svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;pointer-events:none}
 
 /* controls */
-.controls{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;padding:22px 0 8px}
-.seg{display:inline-flex;border:2px solid var(--chai);border-radius:999px;overflow:hidden;background:var(--card)}
-.seg button{border:0;background:transparent;padding:7px 16px;cursor:pointer;font-weight:500}
-.seg button+button{border-left:2px solid var(--chai)}
-.seg button[aria-pressed=true]{background:var(--chai);color:#FFF3DA}
-select{max-width:260px;border:2px solid var(--chai);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;max-width:100%}
-.count{margin:6px 0 16px;color:var(--clay);font-size:16px}
-.count b{color:var(--chai)}
-.clear{background:none;border:0;color:var(--kumkum);font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:22px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 16px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--btn);font-weight:700}
+select{max-width:240px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.count{margin:8px 0 16px;color:var(--muted);font-size:15px}
+.count b{color:var(--text)}
+.clear{background:none;border:0;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 8px}
 
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;padding-bottom:30px;align-items:start}
-.card{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--guest);border-radius:var(--radius);padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px}
-.card.visit{border-left-color:var(--visit)}
-.kind{font-size:15px;font-weight:700;color:var(--guest)}
-.card.visit .kind{color:var(--visit)}
-.card h2{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;margin:0;overflow-wrap:anywhere}
-.sub{margin:0;color:var(--clay);font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.where{margin:0;font-size:16px}
-.tag{display:inline-block;background:#F6DFA6;border-radius:8px;padding:1px 9px;font-size:14.5px;font-weight:500}
-.who{margin:2px 0 0;font-size:16px;color:var(--clay)}
-.phone{font-weight:700;font-size:19px;text-decoration:none;color:var(--kumkum);width:max-content}
+/* cards: same height per row, same positions */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--guest);border-radius:var(--radius);padding:16px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.card.visit{border-top-color:var(--visit)}
+.kind{font-size:13.5px;font-weight:700;color:var(--muted)}
+.card h2{font-size:18px;line-height:1.3;font-weight:700;margin:0;min-height:2.6em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{margin:2px 0 0;font-size:15px;min-height:28px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tag{background:var(--tag);border-radius:8px;padding:1px 9px;font-size:13.5px}
+.who{margin:0;font-size:14.5px;color:var(--muted);min-height:1.45em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone,.nophone{display:block;line-height:1.5}
+.phone{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-weight:700;font-size:17px;text-decoration:none;color:var(--accent)}
 .phone:hover{text-decoration:underline}
-.nophone{color:var(--clay);font-size:16px}
-.foot{margin-top:auto;padding-top:10px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15.5px;color:var(--clay)}
-.more{white-space:nowrap;background:none;border:0;color:var(--kumkum);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
-.hist{margin:0;padding:0;list-style:none;font-size:15px;border-top:1.5px dashed var(--line);padding-top:8px;display:grid;gap:4px;animation:open .18s ease-out}
-.hist li{display:grid;grid-template-columns:92px 1fr;gap:8px}
-.hist time{color:var(--clay)}
-@keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:34px 22px;text-align:center;margin-bottom:30px}
-.empty h2{font-family:var(--serif);font-weight:400;margin:0 0 6px}
-.empty .btn{margin:10px 6px 0}
-.showmore{display:block;margin:0 auto 46px}
-
-footer{border-top:2px solid var(--line);padding:22px 0 40px;color:var(--clay);font-size:15px}
+.nophone{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);color:#9B8572;font-size:17px}
+.empty{border:1px dashed #E5D0A2;border-radius:var(--radius);padding:32px 22px;text-align:center;margin-bottom:28px;grid-column:1/-1}
+.empty h2{margin:0 0 6px;font-size:20px}
+.empty p{margin:0 0 10px;color:var(--muted)}
+.empty .btn{margin:6px 5px 0}
+.showmore{display:block;margin:0 auto 44px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:14px}
 
 /* dialog form */
-dialog{border:3px solid var(--chai);border-radius:18px;background:var(--sand);color:var(--chai);padding:0;width:min(640px,94vw);max-height:92vh;box-shadow:8px 8px 0 var(--chai)}
-dialog::backdrop{background:rgba(55,32,15,.55)}
+dialog{border:1px solid var(--line);border-radius:18px;background:#FFFCF5;color:var(--text);padding:0;width:min(640px,94vw);max-height:92vh;box-shadow:0 12px 40px rgba(80,50,20,.18)}
+dialog::backdrop{background:rgba(67,48,31,.35)}
 .dlg{padding:22px 24px 24px}
-.dlg h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 4px}
-.dlg p.hint{margin:0 0 16px;color:var(--clay);font-size:16px}
+.dlg h2{font-size:24px;margin:0 0 4px}
+.dlg p.hint{margin:0 0 16px;color:var(--muted);font-size:15px}
 .f{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:end}
 .f .full{grid-column:1/-1}
-label{display:grid;gap:4px;font-weight:700;font-size:15.5px}
-label small{font-weight:400;color:var(--clay)}
-.f input[type=text],.f input[type=tel],.f select,.f textarea{width:100%;border:2px solid var(--chai);border-radius:10px;background:#FFFBF0;padding:9px 12px;font-weight:400}
+label{display:grid;gap:4px;font-weight:700;font-size:14.5px}
+label small{font-weight:400;color:var(--muted)}
+.f input[type=text],.f input[type=tel],.f select,.f textarea{width:100%;max-width:none;border:1px solid #E5D0A2;border-radius:10px;background:#fff;padding:9px 12px;font-weight:400;font-size:16px}
+.f select{border-radius:10px}
 .f textarea{min-height:70px;resize:vertical}
 .grades{display:flex;gap:8px;flex-wrap:wrap}
-.grades label{display:inline-flex;align-items:center;gap:6px;font-weight:500;border:2px solid var(--chai);border-radius:999px;padding:4px 14px;background:#FFFBF0;cursor:pointer}
-.grades input{accent-color:var(--kumkum)}
-.err{color:var(--kumkum);font-weight:500;font-size:15px;min-height:1.2em}
-.dup{background:#F6DFA6;border:2px solid var(--chai);border-radius:10px;padding:10px 12px;font-size:16px}
-.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.grades label{display:inline-flex;align-items:center;gap:6px;font-weight:400;border:1px solid var(--line);border-radius:999px;padding:4px 14px;background:#fff;cursor:pointer;font-size:15px}
+.grades input{accent-color:#C9772F}
+.err{color:#A8321C;font-weight:700;font-size:14.5px;min-height:1.2em;margin-top:8px}
+.dup{background:#FFF1D0;border:1px solid #E9B968;border-radius:10px;padding:10px 12px;font-size:15px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--chai);color:#FFF3DA;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#43301F;color:#FFF6E3;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:640px){
   .band{padding-bottom:26px}.top{margin-bottom:22px}
   .f{grid-template-columns:1fr}
-  .search input{font-size:18px;padding:15px 48px 15px 16px}
+  .search input{font-size:16px;padding:14px 46px 14px 16px}
+  select{max-width:100%}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -125,10 +116,10 @@ label small{font-weight:400;color:var(--clay)}
       <button class="btn" id="addBtn" type="button">Add to directory</button>
     </div>
     <h1>Find a guest to invite or a place to visit</h1>
-    <p class="lead" id="lead">Guest speakers and field-visit places used by our schools, with contacts and who has used them.</p>
+    <p class="lead" id="lead">Guest speakers and field-visit places used by our schools, with their contacts.</p>
     <form class="search" role="search" onsubmit="return false">
       <input id="q" type="search" placeholder="Search by name, place, sector or phone" autocomplete="off" aria-label="Search the directory">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#37200F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#7A614E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </form>
   </div>
 </header>
@@ -144,8 +135,6 @@ label small{font-weight:400;color:var(--clay)}
     <select id="fSector" aria-label="Sector"><option value="">All sectors</option></select>
     <select id="fGrade" aria-label="Grade"><option value="">All grades</option></select>
     <select id="fSort" aria-label="Sort by">
-      <option value="used">Most used</option>
-      <option value="recent">Recently used</option>
       <option value="name">Name A to Z</option>
       <option value="new">Newest added</option>
     </select>
@@ -160,7 +149,7 @@ label small{font-weight:400;color:var(--clay)}
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form class="dlg" id="form" method="dialog" novalidate>
     <h2 id="dlgTitle">Add to directory</h2>
-    <p class="hint">Fill in what you know. Only the first four fields are required.</p>
+    <p class="hint">Fill in what you know. Name, district and your name are required.</p>
     <div class="f">
       <label class="full">Type
         <select id="aType" required><option value="Guest Lecture">Guest speaker</option><option value="Field Visit">Place to visit</option></select>
@@ -180,20 +169,20 @@ label small{font-weight:400;color:var(--clay)}
       <label>Sector
         <select id="aSector"><option value="">Choose sector</option></select>
       </label>
-      <label>Block <small>(taluka)</small>
+      <label><span>Block <small>(taluka)</small></span>
         <input id="aBlock" type="text" maxlength="60">
       </label>
-      <label class="full">Address <small>(village or city, landmark)</small>
+      <label class="full"><span>Address <small>(village or city, landmark)</small></span>
         <input id="aAddress" type="text" maxlength="200">
       </label>
       <label>Contact person
         <input id="aPerson" type="text" maxlength="80">
       </label>
-      <label>Phone <small>(10 digits)</small>
+      <label><span>Phone <small>(10 digits)</small></span>
         <input id="aPhone" type="tel" inputmode="numeric" maxlength="14" autocomplete="off">
       </label>
       <div class="full">
-        <span style="font-weight:700;font-size:15.5px">Suitable grades</span>
+        <span style="font-weight:700;font-size:14.5px">Suitable grades</span>
         <div class="grades" id="aGrades"></div>
       </div>
       <label class="full">Notes
@@ -217,40 +206,28 @@ label small{font-weight:400;color:var(--clay)}
 'use strict';
 var CFG=window.GLFV_CONFIG||{};
 var API=(CFG.API_URL||'').trim();
-var DIR=[],EV=[],LISTS={districts:[],sectors:[]},USE={};
-var state={q:'',type:'',district:'',sector:'',grade:'',sort:'used',limit:48,open:{}};
+var DIR=[],LISTS={districts:[],sectors:[]};
+var state={q:'',type:'',district:'',sector:'',grade:'',sort:'name',limit:48};
 var $=function(id){return document.getElementById(id)};
 
 function tidy(s){return String(s==null?'':s).replace(/\s+/g,' ').replace(/[\s,;]+$/,'').trim()}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function fmtDate(iso){if(!iso)return '';var d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
 function keyOf(name,phone){return phone||String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 function phone10(v){var d=String(v||'').replace(/\D/g,'');return d.length>=10?d.slice(-10):''}
+function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i}).sort(function(x,y){return x.localeCompare(y,'en',{numeric:true})})}
 
 function load(){
   var url=API?API+(API.indexOf('?')>-1?'&':'?')+'action=data':'data.json';
   return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
 }
 function init(data){
-  DIR=data.directory||[];EV=data.events||[];
-  LISTS=data.lists||{};
+  DIR=data.directory||[];LISTS=data.lists||{};
   LISTS.districts=uniq((LISTS.districts||[]).concat(DIR.map(function(d){return d.district})));
   LISTS.sectors=uniq((LISTS.sectors||[]).concat(DIR.map(function(d){return d.sector})));
-  indexUse();fillFilters();render();
-  $('lead').textContent=DIR.length+' guest speakers and field-visit places across '+LISTS.districts.length+' districts, with contacts and who has used them.';
-  $('foot').textContent=(API?'Live from the master sheet. ':'Showing the saved snapshot. ')+EV.length+' guest lectures and field visits recorded.';
+  fillFilters();render();
+  $('lead').textContent=DIR.length+' guest speakers and field-visit places across '+LISTS.districts.length+' districts, with their contacts.';
+  $('foot').textContent=API?'Live from the master sheet.':'Showing the saved snapshot.';
 }
-function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i}).sort(function(x,y){return x.localeCompare(y,'en',{numeric:true})})}
-function indexUse(){
-  USE={};
-  EV.forEach(function(e){
-    var k=e.type+'|'+e.key,u=USE[k]||(USE[k]={n:0,last:'',list:[]});
-    u.n++;u.list.push(e);if(e.date&&e.date>u.last)u.last=e.date;
-  });
-  Object.keys(USE).forEach(function(k){USE[k].list.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')})});
-}
-function use(d){return USE[d.type+'|'+d.key]||{n:0,last:'',list:[]}}
-
 function fillSelect(sel,vals,first){
   var cur=sel.value;sel.innerHTML=first?'<option value="">'+first+'</option>':'';
   vals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)});
@@ -259,7 +236,7 @@ function fillSelect(sel,vals,first){
 function fillFilters(){
   fillSelect($('fDistrict'),LISTS.districts,'All districts');
   fillSelect($('fSector'),LISTS.sectors,'All sectors');
-  fillSelect($('fGrade'),['6','7','8','9','10'].map(function(g){return g}),'All grades');
+  fillSelect($('fGrade'),['6','7','8','9','10'],'All grades');
   Array.prototype.forEach.call($('fGrade').options,function(o){if(o.value)o.textContent='Grade '+o.value});
   fillSelect($('aDistrict'),LISTS.districts,'Choose district');
   fillSelect($('aSector'),LISTS.sectors,'Choose sector');
@@ -280,42 +257,32 @@ function matches(d){
   return true;
 }
 function sorted(list){
-  var s=state.sort,a=list.slice();
-  if(s==='name')a.sort(function(x,y){return x.name.localeCompare(y.name,'en',{sensitivity:'base'})});
-  else if(s==='recent')a.sort(function(x,y){return (use(y).last||'').localeCompare(use(x).last||'')});
-  else if(s==='new')a.sort(function(x,y){return y.id.localeCompare(x.id)});
-  else a.sort(function(x,y){return use(y).n-use(x).n||x.name.localeCompare(y.name,'en',{sensitivity:'base'})});
+  var a=list.slice();
+  if(state.sort==='new')a.sort(function(x,y){return y.id.localeCompare(x.id)});
+  else a.sort(function(x,y){return tidy(x.name).localeCompare(tidy(y.name),'en',{sensitivity:'base'})});
   return a;
 }
 function anyFilter(){return state.q||state.type||state.district||state.sector||state.grade}
 
 function cardHTML(d){
-  var u=use(d),isV=d.type==='Field Visit',open=!!state.open[d.id];
-  var sub=tidy(isV?(d.address||d.detail):(d.detail));
+  var isV=d.type==='Field Visit';
+  var sub=tidy(isV?(d.address||d.detail):d.detail);
   var where=[d.block?d.block+' block':'',d.district].filter(Boolean).join(', ');
   var h='<article class="card'+(isV?' visit':'')+'">';
   h+='<div class="kind">'+(isV?'Field visit':'Guest lecture')+'</div>';
-  h+='<h2>'+esc(tidy(d.name))+'</h2>';
-  if(sub)h+='<p class="sub" title="'+esc(sub)+'">'+esc(sub)+'</p>';
-  h+='<p class="where">'+esc(where)+(d.sector?(where?'  ':'')+'<span class="tag">'+esc(d.sector.replace(/^P\d\.\s*/,''))+'</span>':'')+'</p>';
-  if(d.person)h+='<p class="who">Contact: '+esc(d.person)+'</p>';
+  h+='<h2 title="'+esc(tidy(d.name))+'">'+esc(tidy(d.name))+'</h2>';
+  h+='<p class="sub" title="'+esc(sub)+'">'+esc(sub)+'</p>';
+  h+='<p class="meta"><span>'+esc(where)+'</span>'+(d.sector?'<span class="tag">'+esc(d.sector)+'</span>':'')+'</p>';
+  h+='<p class="who">'+(d.person?'Contact: '+esc(tidy(d.person)):'')+'</p>';
   h+=d.phone?'<a class="phone" href="tel:'+esc(d.phone)+'">'+esc(d.phone)+'</a>':'<span class="nophone">No phone number yet</span>';
-  if(d.notes)h+='<p class="who">'+esc(d.notes)+'</p>';
-  h+='<div class="foot"><span>'+(u.n?'Used '+u.n+(u.n===1?' time':' times')+', last '+esc(fmtDate(u.last)):'Not used yet')+'</span>';
-  if(u.n)h+='<button class="more" type="button" data-id="'+esc(d.id)+'" aria-expanded="'+open+'">'+(open?'Hide':'Who used it')+'</button>';
-  h+='</div>';
-  if(open&&u.n){
-    h+='<ul class="hist">'+u.list.slice(0,12).map(function(e){return '<li><time>'+esc(fmtDate(e.date)||'No date')+'</time><span>'+esc(e.school||'School not recorded')+(e.grade?', Grade '+esc(e.grade):'')+'</span></li>'}).join('')+(u.list.length>12?'<li><span></span><span>and '+(u.list.length-12)+' more</span></li>':'')+'</ul>';
-  }
   return h+'</article>';
 }
 function render(){
   var all=sorted(DIR.filter(matches)),shown=all.slice(0,state.limit);
-  var c=$('count');
-  c.innerHTML='Showing <b>'+all.length+'</b> of '+DIR.length+(anyFilter()?' <button class="clear" type="button" id="clearBtn">Clear search and filters</button>':'');
+  $('count').innerHTML='Showing <b>'+all.length+'</b> of '+DIR.length+(anyFilter()?' <button class="clear" type="button" id="clearBtn">Clear search and filters</button>':'');
   var g=$('grid');
   if(!all.length){
-    g.innerHTML='<div class="empty" style="grid-column:1/-1"><h2>Nothing matches yet</h2><p>Try fewer words, or clear the filters. If it should be here, add it.</p><button class="btn ghost" type="button" id="clearBtn2">Clear search and filters</button><button class="btn" type="button" id="addBtn2">Add to directory</button></div>';
+    g.innerHTML='<div class="empty"><h2>Nothing matches yet</h2><p>Try fewer words, or clear the filters. If it should be here, add it.</p><button class="btn ghost" type="button" id="clearBtn2">Clear search and filters</button><button class="btn" type="button" id="addBtn2">Add to directory</button></div>';
   }else g.innerHTML=shown.map(cardHTML).join('');
   $('showMore').hidden=all.length<=shown.length;
   $('showMore').textContent='Show '+Math.min(48,all.length-shown.length)+' more';
@@ -330,14 +297,12 @@ document.querySelector('.seg').addEventListener('click',function(e){var b=e.targ
 [['fDistrict','district'],['fSector','sector'],['fGrade','grade'],['fSort','sort']].forEach(function(p){$(p[0]).addEventListener('change',function(e){state[p[1]]=e.target.value;state.limit=48;render()})});
 $('showMore').addEventListener('click',function(){state.limit+=48;render()});
 document.addEventListener('click',function(e){
-  var m=e.target.closest('.more');
-  if(m){var id=m.getAttribute('data-id');state.open[id]=!state.open[id];render();var nb=document.querySelector('.more[data-id="'+id+'"]');if(nb)nb.focus();return}
   if(e.target.id==='clearBtn'||e.target.id==='clearBtn2')clearAll();
   if(e.target.id==='addBtn2')openForm();
 });
 
 /* add form */
-var dlg=$('dlg'),form=$('form');
+var dlg=$('dlg'),form=$('form'),dupAsked=false;
 function openForm(){
   form.reset();$('err').textContent='';$('dupBox').hidden=true;dupAsked=false;
   syncType();if(!dlg.open)dlg.showModal();$('aName').focus();
@@ -351,7 +316,6 @@ $('addBtn').addEventListener('click',openForm);
 $('aType').addEventListener('change',syncType);
 $('cancel').addEventListener('click',function(){dlg.close()});
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-var dupAsked=false;
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},3800)}
 form.addEventListener('submit',function(e){
   e.preventDefault();
@@ -367,7 +331,7 @@ form.addEventListener('submit',function(e){
   var dup=DIR.filter(function(d){return d.type===type&&d.key===k})[0];
   if(dup&&!dupAsked){
     var b=$('dupBox');b.hidden=false;
-    b.innerHTML='<b>This looks like an entry that already exists:</b> '+esc(dup.name)+(dup.phone?' ('+esc(dup.phone)+')':'')+', '+esc(dup.district)+'. Choose Save entry again to add it anyway, or Cancel.';
+    b.innerHTML='<b>This looks like an entry that already exists:</b> '+esc(tidy(dup.name))+(dup.phone?' ('+esc(dup.phone)+')':'')+', '+esc(dup.district)+'. Choose Save entry again to add it anyway, or Cancel.';
     dupAsked=true;return;
   }
   var entry={type:type,name:name,detail:$('aDetail').value.trim(),sector:$('aSector').value,notes:$('aNotes').value.trim(),district:district,block:$('aBlock').value.trim(),
@@ -375,8 +339,8 @@ form.addEventListener('submit',function(e){
   var save=$('save');save.disabled=true;save.textContent='Saving';
   var done=function(saved){
     save.disabled=false;save.textContent='Save entry';
-    var row={id:saved&&saved.id||('N-'+Date.now()),type:type,name:name,detail:entry.detail,sector:entry.sector,notes:entry.notes,district:district,block:entry.block,address:entry.address,person:entry.person,phone:p,grades:grades,key:k};
-    DIR.unshift(row);indexUse();state.limit=48;render();dlg.close();
+    DIR.unshift({id:saved&&saved.id||('N-'+Date.now()),type:type,name:name,detail:entry.detail,sector:entry.sector,notes:entry.notes,district:district,block:entry.block,address:entry.address,person:entry.person,phone:p,grades:grades,key:k});
+    state.limit=48;render();dlg.close();
     toast(API?'Added '+name+' to the directory':'Added on this page only. Connect the sheet to keep new entries.');
   };
   if(!API){done();return}
@@ -387,7 +351,7 @@ form.addEventListener('submit',function(e){
 });
 
 load().then(init).catch(function(){
-  $('grid').innerHTML='<div class="empty" style="grid-column:1/-1"><h2>The directory did not load</h2><p>Check your internet connection and refresh the page.</p></div>';
+  $('grid').innerHTML='<div class="empty"><h2>The directory did not load</h2><p>Check your internet connection and refresh the page.</p></div>';
 });
 })();
 </script>
