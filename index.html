@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF1D0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2211%22 fill=%22%23A8472C%22/%3E%3Cpath d=%22M28 12H16.5a4 4 0 0 0 0 8h7a4 4 0 0 1 0 8H12%22 fill=%22none%22 stroke=%22%23FFF6E3%22 stroke-width=%223.4%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2228.4%22 cy=%2212%22 r=%224%22 fill=%22%23FBC46D%22 stroke=%22%23A8472C%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2211.6%22 cy=%2228%22 r=%224%22 fill=%22%23F3AE9F%22 stroke=%22%23A8472C%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
-<title>Sampark: guest lecture and field visit directory</title>
+<title>Sampark</title>
 <style>
 :root{
   --page:#FFFCF5;        /* page */
@@ -177,9 +177,10 @@ label small{font-weight:400;color:var(--muted)}
 .brandsub{margin:0;padding-left:16px;border-left:1px solid #E5D0A2;line-height:1.3}
 @media (max-width:640px){.logo{height:34px}.brandsub{display:none}}
 
-/* cards with contact buttons */
+/* cards: the whole card opens the details */
 .grid{grid-template-columns:repeat(auto-fill,minmax(264px,1fr))}
-.card{position:relative;padding:14px;cursor:default}
+.card{position:relative;padding:14px}
+.skel{cursor:default}
 .card h2{min-height:0}
 .open{display:inline;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .open::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
@@ -187,12 +188,9 @@ label small{font-weight:400;color:var(--muted)}
 .card:has(.open:focus-visible){outline:3px solid #C9772F;outline-offset:2px}
 .sub{margin:0;font-size:14.5px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .meta{padding-top:4px}
-.contact{display:flex;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);min-height:51px;align-items:center}
-.contact a{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:10px;padding:0 9px;font-size:14px;font-weight:700;text-decoration:none;color:var(--accent);background:#FFF6E3;border:1px solid var(--line);white-space:nowrap}
-.contact a:first-child{flex:1}
-.contact a:hover{background:var(--btn);color:var(--text)}
-.contact svg{width:16px;height:16px;flex:none}
-.contact span{font-size:14.5px;color:var(--muted)}
+.more{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--accent)}
+.card:hover .more{text-decoration:underline}
+.more span{font-size:17px;line-height:1}
 
 /* guest lecture = orange with a person, field visit = green with a map pin */
 .card{border-top-width:6px}
@@ -226,7 +224,6 @@ label small{font-weight:400;color:var(--muted)}
   .controls select{order:3}
   .controls:not(.open-f) select:not(#fSort){display:none}
   .chip{min-height:40px}
-  .contact a{min-height:44px}
 }
 </style>
 </head>
@@ -547,7 +544,6 @@ function anyFilter(){return state.q||state.type||state.district||state.block||st
 
 function daysSince(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?9999:(Date.now()-d.getTime())/86400000}
 function isNew(d){return !!(d.added&&d.addedBy&&d.addedBy!=='Initial load'&&daysSince(d.added)<=30)}
-var PHONE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.7a12 12 0 0 0 5.8 5.8L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
 function showPhone(p){return /^[6-9]\d{9}$/.test(p)?p.slice(0,5)+' '+p.slice(5):p}
 function kindHTML(isV){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -555,15 +551,14 @@ function kindHTML(isV){
    +'</svg>'+(isV?'Field visit':'Guest lecture');
 }
 function cardHTML(d){
-  var isV=d.type==='Field Visit',name=tidy(d.name),mob=/^[6-9]/.test(d.phone||'');
+  var isV=d.type==='Field Visit',name=tidy(d.name);
   var place=(d.block&&d.block!==d.district?d.block+', ':'')+d.district,sub=tidy(d.detail)||(isV?tidy(d.address):'');
   return '<article class="card'+(isV?' visit':'')+'">'
    +'<div class="ctop"><span class="kind'+(isV?' v':'')+'">'+kindHTML(isV)+'</span>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
    +'<h2 title="'+esc(name)+'"><button class="open" type="button" data-id="'+esc(d.id)+'">'+esc(name)+'</button></h2>'
    +(sub?'<p class="sub">'+esc(sub)+'</p>':'')
    +'<p class="meta"><span>'+esc(place)+'</span>'+(d.workform?'<span class="tag">'+esc(d.workform)+'</span>':'')+'</p>'
-   +'<div class="contact">'+(d.phone?'<a href="tel:'+esc(d.phone)+'" aria-label="Call '+esc(name)+'">'+PHONE_ICON+esc(showPhone(d.phone))+'</a>'
-     +(mob?'<a href="https://wa.me/91'+esc(d.phone)+'" target="_blank" rel="noopener" aria-label="WhatsApp '+esc(name)+'">WhatsApp</a>':''):'<span>No phone number yet</span>')+'</div></article>';
+   +'<div class="more" aria-hidden="true">View details <span>&rsaquo;</span></div></article>';
 }
 function render(){
   stats();chips();
