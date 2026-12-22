@@ -18,8 +18,8 @@
   --btn:#FBD38D;         /* buttons */
   --btn-hover:#F8C671;
   --tag:#FFF0D2;
-  --guest:#F2A65A;       /* guest lecture bar */
-  --visit:#D9897A;       /* field visit bar */
+  --guest:#E8871E;       /* guest lecture bar */
+  --visit:#1F7F70;       /* field visit bar */
   --radius:14px;
   --font:Arial,'Helvetica Neue',Helvetica,'Noto Sans Devanagari','Mangal',sans-serif;
 }
@@ -193,6 +193,16 @@ label small{font-weight:400;color:var(--muted)}
 .contact a:hover{background:var(--btn);color:var(--text)}
 .contact svg{width:16px;height:16px;flex:none}
 .contact span{font-size:14.5px;color:var(--muted)}
+
+/* guest lecture = orange with a person, field visit = green with a map pin */
+.card{border-top-width:6px}
+.card:hover{border-top-color:var(--guest)}
+.card.visit:hover{border-top-color:var(--visit)}
+.kind{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px 3px 8px;font-size:13.5px;font-weight:700;background:#FFDFB0;color:#6E3B00}
+.kind.v{background:#CDEAE3;color:#0D5348}
+.kind svg{width:15px;height:15px;flex:none}
+.tag{background:#F5EFE4}
+.ikind{margin-bottom:8px}
 
 /* active filters */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -539,11 +549,16 @@ function daysSince(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?9999:(Da
 function isNew(d){return !!(d.added&&d.addedBy&&d.addedBy!=='Initial load'&&daysSince(d.added)<=30)}
 var PHONE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.7a12 12 0 0 0 5.8 5.8L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
 function showPhone(p){return /^[6-9]\d{9}$/.test(p)?p.slice(0,5)+' '+p.slice(5):p}
+function kindHTML(isV){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+   +(isV?'<path d="M12 21.5s7-6.6 7-11.7a7 7 0 0 0-14 0c0 5.1 7 11.7 7 11.7z"/><circle cx="12" cy="9.8" r="2.3"/>':'<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>')
+   +'</svg>'+(isV?'Field visit':'Guest lecture');
+}
 function cardHTML(d){
   var isV=d.type==='Field Visit',name=tidy(d.name),mob=/^[6-9]/.test(d.phone||'');
   var place=(d.block&&d.block!==d.district?d.block+', ':'')+d.district,sub=tidy(d.detail)||(isV?tidy(d.address):'');
   return '<article class="card'+(isV?' visit':'')+'">'
-   +'<div class="ctop"><span class="kind">'+(isV?'Field visit':'Guest lecture')+'</span>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
+   +'<div class="ctop"><span class="kind'+(isV?' v':'')+'">'+kindHTML(isV)+'</span>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
    +'<h2 title="'+esc(name)+'"><button class="open" type="button" data-id="'+esc(d.id)+'">'+esc(name)+'</button></h2>'
    +(sub?'<p class="sub">'+esc(sub)+'</p>':'')
    +'<p class="meta"><span>'+esc(place)+'</span>'+(d.workform?'<span class="tag">'+esc(d.workform)+'</span>':'')+'</p>'
@@ -605,7 +620,7 @@ function niceDate(iso){var x=new Date(iso+'T00:00:00');return isNaN(x)?iso:x.toL
 function openInfo(id,fromHash){
   var d=DIR.filter(function(x){return x.id===id})[0];if(!d)return;
   CUR=d;var isV=d.type==='Field Visit',name=tidy(d.name);
-  $('iKind').textContent=isV?'Field visit':'Guest lecture';
+  $('iKind').className='kind'+(isV?' v':'');$('iKind').innerHTML=kindHTML(isV);
   $('iNew').hidden=!isNew(d);
   $('iName').textContent=name;
   var ph=$('iPhone');
