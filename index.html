@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF1D0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2211%22 fill=%22%23A8472C%22/%3E%3Cpath d=%22M28 12H16.5a4 4 0 0 0 0 8h7a4 4 0 0 1 0 8H12%22 fill=%22none%22 stroke=%22%23FFF6E3%22 stroke-width=%223.4%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2228.4%22 cy=%2212%22 r=%224%22 fill=%22%23FBC46D%22 stroke=%22%23A8472C%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2211.6%22 cy=%2228%22 r=%224%22 fill=%22%23F3AE9F%22 stroke=%22%23A8472C%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
 <title>Sampark: guest lecture and field visit directory</title>
 <style>
 :root{
@@ -168,6 +169,55 @@ label small{font-weight:400;color:var(--muted)}
 .stat b{font-size:26px}
 .stat{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
 @media (max-width:640px){.top{margin-bottom:12px;align-items:center}.search input{font-size:16px}.stats{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat,.stat:nth-child(5){grid-column:auto;padding:10px 12px}.stat b{font-size:22px}.stat span{font-size:13px}.band{padding-bottom:16px}}
+
+/* logo */
+.top{align-items:center}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.logo{height:40px;width:auto;display:block;flex:none}
+.brandsub{margin:0;padding-left:16px;border-left:1px solid #E5D0A2;line-height:1.3}
+@media (max-width:640px){.logo{height:34px}.brandsub{display:none}}
+
+/* cards with contact buttons */
+.grid{grid-template-columns:repeat(auto-fill,minmax(264px,1fr))}
+.card{position:relative;padding:14px;cursor:default}
+.card h2{min-height:0}
+.open{display:inline;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.open::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.open:focus-visible{outline:none}
+.card:has(.open:focus-visible){outline:3px solid #C9772F;outline-offset:2px}
+.sub{margin:0;font-size:14.5px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.meta{padding-top:4px}
+.contact{display:flex;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);min-height:51px;align-items:center}
+.contact a{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:10px;padding:0 9px;font-size:14px;font-weight:700;text-decoration:none;color:var(--accent);background:#FFF6E3;border:1px solid var(--line);white-space:nowrap}
+.contact a:first-child{flex:1}
+.contact a:hover{background:var(--btn);color:var(--text)}
+.contact svg{width:16px;height:16px;flex:none}
+.contact span{font-size:14.5px;color:var(--muted)}
+
+/* active filters */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips:not(:empty){padding-top:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #E9B968;background:var(--tag);border-radius:999px;padding:5px 12px;font-size:14.5px;cursor:pointer}
+.chip:hover{background:var(--btn)}
+.chip b{font-size:17px;line-height:1}
+#fToggle{display:none}
+
+/* loading */
+.skel{gap:12px;border-top-color:var(--line)}
+.skel i{display:block;height:16px;border-radius:8px;background:#F6EAD0;animation:pulse 1.3s ease-in-out infinite}
+.skel i:nth-child(1){width:40%}.skel i:nth-child(2){width:85%;height:22px}.skel i:nth-child(3){width:60%;margin-top:auto}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skel i{animation:none}}
+@media (max-width:640px){
+  .stat:nth-child(n+4){display:none}
+  .stat span{line-height:1.3}
+  #fToggle{display:inline-flex;justify-content:center;order:1;background:#fff}
+  .controls #fSort{order:2;grid-column:auto}
+  .controls select{order:3}
+  .controls:not(.open-f) select:not(#fSort){display:none}
+  .chip{min-height:40px}
+  .contact a{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -175,12 +225,12 @@ label small{font-weight:400;color:var(--muted)}
 <header class="band">
   <div class="wrap">
     <div class="top">
-      <span class="brand">Sampark <span class="brandsub">Guest lecture and field visit directory</span></span>
+      <span class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 40" role="img" aria-label="Sampark"><rect width="40" height="40" rx="11" fill="#A8472C"/><path d="M28 12H16.5a4 4 0 0 0 0 8h7a4 4 0 0 1 0 8H12" fill="none" stroke="#FFF6E3" stroke-width="3.4" stroke-linecap="round"/><circle cx="28.4" cy="12" r="4" fill="#FBC46D" stroke="#A8472C" stroke-width="1.6"/><circle cx="11.6" cy="28" r="4" fill="#F3AE9F" stroke="#A8472C" stroke-width="1.6"/><path fill="#43301F" d="M53.46 24.47H57.73Q57.82 25.69 58.6 26.41Q59.39 27.12 60.76 27.12Q62.16 27.12 62.96 26.45Q63.75 25.78 63.75 24.69Q63.75 23.81 63.21 23.24Q62.67 22.67 61.86 22.34Q61.04 22.01 59.62 21.61Q57.68 21.04 56.47 20.49Q55.25 19.93 54.38 18.8Q53.51 17.68 53.51 15.79Q53.51 14.02 54.4 12.71Q55.28 11.4 56.88 10.7Q58.48 10 60.53 10Q63.61 10 65.54 11.5Q67.46 13 67.66 15.68H63.27Q63.21 14.65 62.4 13.98Q61.59 13.31 60.25 13.31Q59.08 13.31 58.38 13.91Q57.68 14.51 57.68 15.65Q57.68 16.45 58.21 16.98Q58.73 17.5 59.52 17.83Q60.3 18.16 61.73 18.59Q63.67 19.16 64.9 19.73Q66.12 20.3 67.01 21.44Q67.89 22.58 67.89 24.44Q67.89 26.03 67.06 27.4Q66.24 28.77 64.64 29.59Q63.04 30.4 60.84 30.4Q58.76 30.4 57.09 29.69Q55.42 28.97 54.45 27.63Q53.48 26.29 53.46 24.47ZM77.18 14.14Q78.95 14.14 80.28 14.85Q81.61 15.56 82.41 16.65V14.39H86.43V30.2H82.41V27.89Q81.64 29 80.28 29.73Q78.93 30.46 77.16 30.46Q75.16 30.46 73.52 29.43Q71.88 28.4 70.92 26.53Q69.97 24.67 69.97 22.24Q69.97 19.84 70.92 17.99Q71.88 16.13 73.52 15.14Q75.16 14.14 77.18 14.14ZM78.21 17.65Q77.1 17.65 76.16 18.19Q75.22 18.73 74.63 19.77Q74.05 20.81 74.05 22.24Q74.05 23.67 74.63 24.74Q75.22 25.81 76.17 26.38Q77.13 26.95 78.21 26.95Q79.32 26.95 80.29 26.39Q81.26 25.83 81.84 24.79Q82.41 23.75 82.41 22.3Q82.41 20.84 81.84 19.8Q81.26 18.76 80.29 18.2Q79.32 17.65 78.21 17.65ZM116.09 20.93V30.2H112.1V21.47Q112.1 19.62 111.16 18.63Q110.22 17.65 108.59 17.65Q106.96 17.65 106.01 18.63Q105.05 19.62 105.05 21.47V30.2H101.06V21.47Q101.06 19.62 100.12 18.63Q99.17 17.65 97.55 17.65Q95.89 17.65 94.94 18.63Q93.98 19.62 93.98 21.47V30.2H89.99V14.39H93.98V16.31Q94.75 15.31 95.96 14.74Q97.18 14.17 98.63 14.17Q100.49 14.17 101.94 14.95Q103.4 15.73 104.2 17.19Q104.97 15.82 106.44 14.99Q107.9 14.17 109.62 14.17Q112.53 14.17 114.31 15.95Q116.09 17.73 116.09 20.93ZM128.75 14.14Q130.78 14.14 132.42 15.14Q134.06 16.13 135.02 17.97Q135.97 19.81 135.97 22.24Q135.97 24.67 135.02 26.53Q134.06 28.4 132.42 29.43Q130.78 30.46 128.75 30.46Q127.01 30.46 125.69 29.74Q124.36 29.03 123.53 27.95V37.73H119.54V14.39H123.53V16.68Q124.3 15.59 125.66 14.86Q127.01 14.14 128.75 14.14ZM127.7 17.65Q126.61 17.65 125.66 18.2Q124.7 18.76 124.12 19.81Q123.53 20.87 123.53 22.3Q123.53 23.72 124.12 24.78Q124.7 25.83 125.66 26.39Q126.61 26.95 127.7 26.95Q128.81 26.95 129.77 26.38Q130.72 25.81 131.31 24.75Q131.89 23.7 131.89 22.24Q131.89 20.81 131.31 19.77Q130.72 18.73 129.77 18.19Q128.81 17.65 127.7 17.65ZM144.72 14.14Q146.49 14.14 147.82 14.85Q149.14 15.56 149.94 16.65V14.39H153.97V30.2H149.94V27.89Q149.17 29 147.82 29.73Q146.46 30.46 144.69 30.46Q142.7 30.46 141.06 29.43Q139.42 28.4 138.46 26.53Q137.5 24.67 137.5 22.24Q137.5 19.84 138.46 17.99Q139.42 16.13 141.06 15.14Q142.7 14.14 144.72 14.14ZM145.75 17.65Q144.64 17.65 143.7 18.19Q142.75 18.73 142.17 19.77Q141.58 20.81 141.58 22.24Q141.58 23.67 142.17 24.74Q142.75 25.81 143.71 26.38Q144.67 26.95 145.75 26.95Q146.86 26.95 147.83 26.39Q148.8 25.83 149.37 24.79Q149.94 23.75 149.94 22.3Q149.94 20.84 149.37 19.8Q148.8 18.76 147.83 18.2Q146.86 17.65 145.75 17.65ZM166.37 14.17V18.36H165.31Q163.43 18.36 162.48 19.24Q161.52 20.13 161.52 22.33V30.2H157.53V14.39H161.52V16.85Q162.29 15.59 163.53 14.88Q164.77 14.17 166.37 14.17ZM178.06 30.2 172.7 23.47V30.2H168.7V9.09H172.7V21.1L178 14.39H183.2L176.23 22.33L183.25 30.2Z"/></svg><span class="brandsub">Guest lecture and field visit directory</span></span>
       <button class="btn" id="addBtn" type="button">Add to directory</button>
     </div>
     <h1 class="sr">Find a guest to invite or a place to visit</h1>
     <form class="search" role="search" onsubmit="return false">
-      <input id="q" type="search" placeholder="Find a guest to invite or a place to visit" autocomplete="off" aria-label="Search the directory">
+      <input id="q" type="search" placeholder="Search by name, place or skill, for example nursery" autocomplete="off" aria-label="Search the directory">
       <svg viewBox="0 0 24 24" fill="none" stroke="#7A614E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </form>
     <div class="stats" id="stats" aria-label="Directory totals"></div>
@@ -188,12 +238,13 @@ label small{font-weight:400;color:var(--muted)}
 </header>
 
 <main class="wrap">
-  <div class="controls" role="group" aria-label="Filters">
+  <div class="controls" id="filters" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Type">
       <button type="button" data-type="" aria-pressed="true">All</button>
       <button type="button" data-type="Guest Lecture" aria-pressed="false">Guest lectures</button>
       <button type="button" data-type="Field Visit" aria-pressed="false">Field visits</button>
     </div>
+    <button class="btn ghost" id="fToggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
     <select id="fDistrict" aria-label="District"><option value="">All districts</option></select>
     <select id="fBlock" aria-label="Block"><option value="">All blocks</option></select>
     <select id="fWorkform" aria-label="Workform"><option value="">All workforms</option></select>
@@ -203,8 +254,9 @@ label small{font-weight:400;color:var(--muted)}
       <option value="new">Newest added</option>
     </select>
   </div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <section class="grid" id="grid" aria-label="Directory entries"></section>
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count" aria-live="polite">Loading the directory. This can take a few seconds.</p>
+  <section class="grid" id="grid" aria-label="Directory entries"><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="card skel" aria-hidden="true"><i></i><i></i><i></i></div></section>
   <button class="btn ghost showmore" id="showMore" type="button" hidden>Show more</button>
 </main>
 
@@ -453,7 +505,7 @@ function fillFilters(){
 }
 
 function fillBlockFilter(){
-  var list=state.district&&LISTS.blocks&&LISTS.blocks[state.district]?LISTS.blocks[state.district]:uniq(DIR.map(function(d){return d.block}));
+  var list=uniq(DIR.filter(function(d){return !state.district||d.district===state.district}).map(function(d){return d.block})); /* only blocks that have entries */
   fillSelect($('fBlock'),list,'All blocks');
   $('fBlock').value=state.block||'';
 }
@@ -485,15 +537,21 @@ function anyFilter(){return state.q||state.type||state.district||state.block||st
 
 function daysSince(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?9999:(Date.now()-d.getTime())/86400000}
 function isNew(d){return !!(d.added&&d.addedBy&&d.addedBy!=='Initial load'&&daysSince(d.added)<=30)}
+var PHONE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.7a12 12 0 0 0 5.8 5.8L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
+function showPhone(p){return /^[6-9]\d{9}$/.test(p)?p.slice(0,5)+' '+p.slice(5):p}
 function cardHTML(d){
-  var isV=d.type==='Field Visit',name=tidy(d.name);
-  return '<article class="card'+(isV?' visit':'')+'" tabindex="0" role="button" data-id="'+esc(d.id)+'" aria-label="Open details for '+esc(name)+'">'
+  var isV=d.type==='Field Visit',name=tidy(d.name),mob=/^[6-9]/.test(d.phone||'');
+  var place=(d.block&&d.block!==d.district?d.block+', ':'')+d.district,sub=tidy(d.detail)||(isV?tidy(d.address):'');
+  return '<article class="card'+(isV?' visit':'')+'">'
    +'<div class="ctop"><span class="kind">'+(isV?'Field visit':'Guest lecture')+'</span>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
-   +'<h2 title="'+esc(name)+'">'+esc(name)+'</h2>'
-   +'<p class="meta"><span>'+esc(d.district)+'</span>'+(d.workform?'<span class="tag">'+esc(d.workform)+'</span>':'')+'</p></article>';
+   +'<h2 title="'+esc(name)+'"><button class="open" type="button" data-id="'+esc(d.id)+'">'+esc(name)+'</button></h2>'
+   +(sub?'<p class="sub">'+esc(sub)+'</p>':'')
+   +'<p class="meta"><span>'+esc(place)+'</span>'+(d.workform?'<span class="tag">'+esc(d.workform)+'</span>':'')+'</p>'
+   +'<div class="contact">'+(d.phone?'<a href="tel:'+esc(d.phone)+'" aria-label="Call '+esc(name)+'">'+PHONE_ICON+esc(showPhone(d.phone))+'</a>'
+     +(mob?'<a href="https://wa.me/91'+esc(d.phone)+'" target="_blank" rel="noopener" aria-label="WhatsApp '+esc(name)+'">WhatsApp</a>':''):'<span>No phone number yet</span>')+'</div></article>';
 }
 function render(){
-  stats();
+  stats();chips();
   var all=sorted(DIR.filter(matches)),shown=all.slice(0,state.limit);
   $('count').innerHTML='<span>Showing <b>'+all.length+'</b> of '+DIR.length+(anyFilter()?' <button class="clear" type="button" id="clearBtn">Clear search and filters</button>':'')+'</span>'+(all.length?'<button class="btn ghost" type="button" id="dlBtn">Download this list</button>':'');
   lastList=all;
@@ -515,15 +573,26 @@ document.querySelector('.seg').addEventListener('click',function(e){var b=e.targ
 $('fDistrict').addEventListener('change',function(){state.block='';fillBlockFilter();render()});
 $('showMore').addEventListener('click',function(){state.limit+=48;render()});
 document.addEventListener('click',function(e){
-  var c=e.target.closest('.card');if(c){openInfo(c.getAttribute('data-id'));return}
+  var c=e.target.closest('.open');if(c){openInfo(c.getAttribute('data-id'));return}
+  if(e.target.id==='retry'){location.reload();return}
   if(e.target.id==='dlBtn')downloadCSV();
   if(e.target.id==='clearBtn'||e.target.id==='clearBtn2')clearAll();
   if(e.target.id==='addBtn2')openForm();
 });
 
-document.addEventListener('keydown',function(e){
-  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')){e.preventDefault();openInfo(e.target.getAttribute('data-id'))}
+/* active filter chips and the phone filter button */
+function chips(){
+  var c=[['district',state.district],['block',state.block],['workform',state.workform],['grade',state.grade&&'Grade '+state.grade]].filter(function(x){return x[1]});
+  $('chips').innerHTML=c.map(function(x){return '<button class="chip" type="button" data-chip="'+x[0]+'" aria-label="Remove filter '+esc(x[1])+'">'+esc(x[1])+' <b aria-hidden="true">&times;</b></button>'}).join('');
+  $('fToggle').textContent=c.length?'Filters ('+c.length+')':'Filters';
+}
+$('chips').addEventListener('click',function(e){
+  var b=e.target.closest('[data-chip]');if(!b)return;var k=b.getAttribute('data-chip');
+  state[k]='';if(k==='district')state.block='';
+  $('fDistrict').value=state.district;$('fWorkform').value=state.workform;$('fGrade').value=state.grade;fillBlockFilter();
+  state.limit=48;render();
 });
+$('fToggle').addEventListener('click',function(){$('fToggle').setAttribute('aria-expanded',String($('filters').classList.toggle('open-f')))});
 
 /* details panel */
 var info=$('info');
@@ -540,7 +609,7 @@ function openInfo(id,fromHash){
   $('iNew').hidden=!isNew(d);
   $('iName').textContent=name;
   var ph=$('iPhone');
-  if(d.phone){ph.className='num';ph.textContent=d.phone;$('iBtns').hidden=false;
+  if(d.phone){ph.className='num';ph.textContent=showPhone(d.phone);$('iBtns').hidden=false;
     $('iCall').href='tel:'+d.phone;
     var wa=/^[6-9]/.test(d.phone);$('iWa').hidden=!wa;if(wa)$('iWa').href='https://wa.me/91'+d.phone;}
   else{ph.className='num none';ph.textContent='No phone number yet';$('iBtns').hidden=true}
@@ -650,9 +719,10 @@ form.addEventListener('submit',function(e){
    .catch(function(){save.disabled=false;save.textContent='Save entry';err.textContent='Could not save. Check your internet connection and try again.'});
 });
 
-if(window.matchMedia&&matchMedia('(max-width:640px)').matches)$('q').placeholder='Search guests and places';
+if(window.matchMedia&&matchMedia('(max-width:640px)').matches)$('q').placeholder='Search name, place or skill';
 load().then(init).catch(function(){
-  $('grid').innerHTML='<div class="empty"><h2>The directory did not load</h2><p>Check your internet connection and refresh the page.</p></div>';
+  $('count').textContent='';
+  $('grid').innerHTML='<div class="empty"><h2>The directory did not load</h2><p>Check your internet connection and try again.</p><button class="btn" type="button" id="retry">Try again</button></div>';
 });
 })();
 </script>
