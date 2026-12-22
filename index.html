@@ -196,7 +196,7 @@ label small{font-weight:400;color:var(--muted)}
     </div>
     <select id="fDistrict" aria-label="District"><option value="">All districts</option></select>
     <select id="fBlock" aria-label="Block"><option value="">All blocks</option></select>
-    <select id="fSector" aria-label="Sector"><option value="">All sectors</option></select>
+    <select id="fWorkform" aria-label="Workform"><option value="">All workforms</option></select>
     <select id="fGrade" aria-label="Grade"><option value="">All grades</option></select>
     <select id="fSort" aria-label="Sort by">
       <option value="name">Name A to Z</option>
@@ -267,8 +267,8 @@ label small{font-weight:400;color:var(--muted)}
       <label class="full"><span id="aDetailL">Designation and expertise</span>
         <input id="aDetail" type="text" maxlength="160">
       </label>
-      <label>Sector
-        <select id="aSector"><option value="">Choose sector</option></select>
+      <label>Workform
+        <select id="aWorkform"><option value="">Choose workform</option></select>
       </label>
       <label><span>Block <small>(taluka)</small></span>
         <select id="aBlock"><option value="">Choose district first</option></select>
@@ -307,8 +307,8 @@ label small{font-weight:400;color:var(--muted)}
 'use strict';
 var CFG=window.GLFV_CONFIG||{};
 var API=(CFG.API_URL||'').trim();
-var DIR=[],LISTS={districts:[],sectors:[]};
-var state={q:'',type:'',district:'',block:'',sector:'',grade:'',sort:'name',limit:48};
+var DIR=[],LISTS={districts:[]};
+var state={q:'',type:'',district:'',block:'',workform:'',grade:'',sort:'name',limit:48};
 var CUR=null,lastList=[];
 var $=function(id){return document.getElementById(id)};
 
@@ -318,19 +318,90 @@ function keyOf(name,phone){return phone||String(name||'').toLowerCase().replace(
 function phone10(v){var d=String(v||'').replace(/\D/g,'');return d.length>=10?d.slice(-10):''}
 function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i}).sort(function(x,y){return x.localeCompare(y,'en',{numeric:true})})}
 
+/* workforms: every sector in the sheet is shown under one of these three.
+   To move a sector, add or move its word in the lists below. */
+var WORKFORMS=[
+  ['Life Forms',/life\s*form|garden|protective/i],
+  ['Machines and Materials',/machine|material|mechatronic|coding|\bai\b|artificial intelligence/i],
+  ['Human Services',/human|financ|health/i]
+];
+var WF_NAMES=WORKFORMS.map(function(w){return w[0]});
+function workformOf(sector){
+  var s=tidy(sector);
+  for(var i=0;i<WORKFORMS.length;i++){if(WORKFORMS[i][1].test(s))return WORKFORMS[i][0]}
+  return pretty(s); /* a sector with no workform yet keeps its own name, so it is easy to spot */
+}
+
+/* text clean-up for display only: the sheet keeps what was typed */
+function wordSet(t){var o={};t.split(' ').forEach(function(w){o[w]=true});return o}
+var ACRONYMS=wordSet('ai iti sbi kvk msrtc msedcl mseb lic icici hdfc idbi nabard ngo phc zp mbbs bams bhms bds gst ca ceo cctv midc anm gnm cnc led pvc atm bdo bsnl upsc mpsc ncf vt hr tv opd icu bpcl iocl hpcl usa mba bca mca apmc ncc nss');
+var SPECIAL={bsc:'BSc',msc:'MSc',phd:'PhD',bcom:'BCom',mcom:'MCom',btech:'BTech',mtech:'MTech',ngos:'NGOs',atms:'ATMs'};
+var SMALL=wordSet('and of the in for to by on with or from');
+var SHORT=wordSet('dr mr mrs ms st rd nr pvt ltd smt jr sr dt tq ph mt bldg ngr dy hwy mgr');
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}
+function spaced(s){
+  return tidy(s).replace(/\s+([,;])/g,'$1').replace(/([,;])(?=[^\s\d,;])/g,'$1 ').replace(/\b(dr|mr|mrs|ms|prof|smt|shri)\.(?=[a-z])/gi,'$1. ');
+}
+function eachWord(s,fn){
+  return s.split(' ').map(function(tok,n){
+    if(/@|:\/\/|www\.|\.(com|in|org)\b/i.test(tok))return tok; /* leave emails and links alone */
+    return tok.replace(/[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g,function(w,at){return fn(w,tok.charAt(at-1),tok.charAt(at+w.length),n===0&&!/[A-Za-z]/.test(tok.slice(0,at)))});
+  }).join(' ');
+}
+function acronym(w,shout){
+  var l=w.toLowerCase();
+  if(SPECIAL[l])return SPECIAL[l];
+  if(ACRONYMS[l])return w.toUpperCase();
+  if(w.length>1&&w===w.toUpperCase()&&!SHORT[l]&&(/^[^aeiouy]+$/.test(l)||(!shout&&w.length<=4)))return w;
+  return '';
+}
+/* Names, places, addresses: Every Main Word Gets a Capital */
+function pretty(v){
+  var s=spaced(v),shout=!/[a-z]/.test(s);
+  return eachWord(s,function(w,before,after,first){
+    var l=w.toLowerCase();
+    if(/\d/.test(before))return w.length===1?w.toUpperCase():(/^(st|nd|rd|th|km|kms|ft|m|cm|mm|kg|am|pm)$/.test(l)?l:w);
+    if(SMALL[l]&&!first&&!/[.\/(]/.test(before+after))return l;
+    var a=acronym(w,shout);if(a)return a;
+    if(/^[a-z]['\u2019][a-z]{2,}$/i.test(w))return w.charAt(0).toUpperCase()+w.charAt(1)+cap(w.slice(2));
+    if(/[a-z][A-Z]/.test(w)&&/^[A-Z][a-z]/.test(w))return w; /* KrushiSeva, McDonald */
+    return cap(w);
+  });
+}
+/* Longer text: only the start of each sentence gets a capital */
+function sentence(v){
+  var s=spaced(v),shout=!/[a-z]/.test(s);
+  if(shout)s=eachWord(s,function(w){return acronym(w,true)||w.toLowerCase()});
+  return s.replace(/(^[^A-Za-z\d]*|[a-z)]{2}[.!?]\s+)([a-z])(?![^\s]*@)/g,function(m,a,b){return a+b.toUpperCase()});
+}
+function describe(v){return tidy(v).split(' ').length>8?sentence(v):pretty(v)}
+function prep(d){
+  d.sectorRaw=d.originalSector||d.sector||'';d.workform=workformOf(d.sector);
+  d.name=pretty(d.name);d.detail=describe(d.detail);d.address=pretty(d.address);d.person=pretty(d.person);
+  d.district=pretty(d.district);d.notes=sentence(d.notes);
+  return d;
+}
+function prepAll(data){
+  var dir=(data.directory||[]).map(prep),lists=data.lists||{};
+  lists.districts=uniq((lists.districts||[]).map(pretty).concat(dir.map(function(d){return d.district})));
+  var other=uniq(dir.map(function(d){return d.workform})).filter(function(w){return WF_NAMES.indexOf(w)<0});
+  lists.workforms=WF_NAMES.concat(other);
+  return {directory:dir,lists:lists};
+}
+
 function load(){
   var url=API?API+(API.indexOf('?')>-1?'&':'?')+'action=data':'data.json';
-  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return j&&j.directory?prepAll(j):j});
 }
 var lastStats={};
 function stats(){
   var g=DIR.filter(function(d){return d.type==='Guest Lecture'}).length,v=DIR.filter(function(d){return d.type==='Field Visit'}).length;
   var items=[
-    ['all',DIR.length,'entries in total',''],
-    ['Guest Lecture',g,'guest speakers','type'],
-    ['Field Visit',v,'places to visit','type'],
-    ['d',uniq(DIR.map(function(d){return d.district})).length,'districts',''],
-    ['s',uniq(DIR.map(function(d){return d.sector})).length,'sectors','']
+    ['all',DIR.length,'Entries in total',''],
+    ['Guest Lecture',g,'Guest speakers','type'],
+    ['Field Visit',v,'Places to visit','type'],
+    ['d',uniq(DIR.map(function(d){return d.district})).length,'Districts',''],
+    ['w',uniq(DIR.map(function(d){return d.workform})).length,'Workforms','']
   ];
   $('stats').innerHTML=items.map(function(i){
     var tag=i[3]?'button type="button" data-stype="'+i[0]+'" aria-pressed="'+(state.type===i[0])+'"':'div';
@@ -351,8 +422,6 @@ function refresh(){
   load().then(function(data){
     if(!data||!data.directory||sig(data.directory)===sig(DIR))return;
     DIR=data.directory;LISTS=data.lists||{};
-    LISTS.districts=uniq((LISTS.districts||[]).concat(DIR.map(function(d){return d.district})));
-    LISTS.sectors=uniq((LISTS.sectors||[]).concat(DIR.map(function(d){return d.sector})));
     fillFilters();render();
     $('foot').textContent='Live from the master sheet. Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
   }).catch(function(){});
@@ -361,8 +430,6 @@ setInterval(refresh,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 function init(data){
   DIR=data.directory||[];LISTS=data.lists||{};
-  LISTS.districts=uniq((LISTS.districts||[]).concat(DIR.map(function(d){return d.district})));
-  LISTS.sectors=uniq((LISTS.sectors||[]).concat(DIR.map(function(d){return d.sector})));
   fillFilters();render();
   if(location.hash.length>1)openInfo(location.hash.slice(1),true);
   $('foot').textContent=API?'Live from the master sheet.':'Showing the saved snapshot.';
@@ -374,12 +441,12 @@ function fillSelect(sel,vals,first){
 }
 function fillFilters(){
   fillSelect($('fDistrict'),LISTS.districts,'All districts');
-  fillSelect($('fSector'),LISTS.sectors,'All sectors');
+  fillSelect($('fWorkform'),LISTS.workforms||WF_NAMES,'All workforms');
   fillBlockFilter();
   fillSelect($('fGrade'),['6','7','8','9','10'],'All grades');
   Array.prototype.forEach.call($('fGrade').options,function(o){if(o.value)o.textContent='Grade '+o.value});
   fillSelect($('aDistrict'),LISTS.districts,'Choose district');
-  fillSelect($('aSector'),LISTS.sectors,'Choose sector');
+  fillSelect($('aWorkform'),WF_NAMES,'Choose workform');
   fillBlocks();
   var g=$('aGrades');g.innerHTML='';
   ['6','7','8','9','10'].forEach(function(n){g.insertAdjacentHTML('beforeend','<label><input type="checkbox" value="'+n+'">Grade '+n+'</label>')});
@@ -399,10 +466,10 @@ function matches(d){
   if(state.type&&d.type!==state.type)return false;
   if(state.district&&d.district!==state.district)return false;
   if(state.block&&d.block!==state.block)return false;
-  if(state.sector&&d.sector!==state.sector)return false;
+  if(state.workform&&d.workform!==state.workform)return false;
   if(state.grade&&(d.grades||'').split(/,\s*/).indexOf(state.grade)<0)return false;
   if(state.q){
-    var hay=(d.name+' '+d.detail+' '+d.sector+' '+d.district+' '+d.block+' '+d.address+' '+d.person+' '+d.phone+' '+d.notes).toLowerCase();
+    var hay=(d.name+' '+d.detail+' '+d.workform+' '+d.sectorRaw+' '+d.district+' '+d.block+' '+d.address+' '+d.person+' '+d.phone+' '+d.notes).toLowerCase();
     var t=state.q.toLowerCase().split(/\s+/).filter(Boolean);
     for(var i=0;i<t.length;i++){if(hay.indexOf(t[i])<0)return false}
   }
@@ -414,7 +481,7 @@ function sorted(list){
   else a.sort(function(x,y){return tidy(x.name).localeCompare(tidy(y.name),'en',{sensitivity:'base'})});
   return a;
 }
-function anyFilter(){return state.q||state.type||state.district||state.block||state.sector||state.grade}
+function anyFilter(){return state.q||state.type||state.district||state.block||state.workform||state.grade}
 
 function daysSince(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?9999:(Date.now()-d.getTime())/86400000}
 function isNew(d){return !!(d.added&&d.addedBy&&d.addedBy!=='Initial load'&&daysSince(d.added)<=30)}
@@ -423,7 +490,7 @@ function cardHTML(d){
   return '<article class="card'+(isV?' visit':'')+'" tabindex="0" role="button" data-id="'+esc(d.id)+'" aria-label="Open details for '+esc(name)+'">'
    +'<div class="ctop"><span class="kind">'+(isV?'Field visit':'Guest lecture')+'</span>'+(isNew(d)?'<span class="new">New</span>':'')+'</div>'
    +'<h2 title="'+esc(name)+'">'+esc(name)+'</h2>'
-   +'<p class="meta"><span>'+esc(d.district)+'</span>'+(d.sector?'<span class="tag">'+esc(d.sector)+'</span>':'')+'</p></article>';
+   +'<p class="meta"><span>'+esc(d.district)+'</span>'+(d.workform?'<span class="tag">'+esc(d.workform)+'</span>':'')+'</p></article>';
 }
 function render(){
   stats();
@@ -437,14 +504,14 @@ function render(){
   $('showMore').hidden=all.length<=shown.length;
   $('showMore').textContent='Show '+Math.min(48,all.length-shown.length)+' more';
 }
-function clearAll(){state.q='';state.type='';state.district='';state.block='';state.sector='';state.grade='';state.limit=48;
-  $('q').value='';$('fDistrict').value='';fillBlockFilter();$('fSector').value='';$('fGrade').value='';syncSeg();render()}
+function clearAll(){state.q='';state.type='';state.district='';state.block='';state.workform='';state.grade='';state.limit=48;
+  $('q').value='';$('fDistrict').value='';fillBlockFilter();$('fWorkform').value='';$('fGrade').value='';syncSeg();render()}
 function syncSeg(){Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-type')===state.type))})}
 
 /* events */
 var qt;$('q').addEventListener('input',function(e){clearTimeout(qt);var v=e.target.value.trim();qt=setTimeout(function(){state.q=v;state.limit=48;render()},120)});
 document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.type=b.getAttribute('data-type');state.limit=48;syncSeg();render()});
-[['fDistrict','district'],['fBlock','block'],['fSector','sector'],['fGrade','grade'],['fSort','sort']].forEach(function(p){$(p[0]).addEventListener('change',function(e){state[p[1]]=e.target.value;state.limit=48;render()})});
+[['fDistrict','district'],['fBlock','block'],['fWorkform','workform'],['fGrade','grade'],['fSort','sort']].forEach(function(p){$(p[0]).addEventListener('change',function(e){state[p[1]]=e.target.value;state.limit=48;render()})});
 $('fDistrict').addEventListener('change',function(){state.block='';fillBlockFilter();render()});
 $('showMore').addEventListener('click',function(){state.limit+=48;render()});
 document.addEventListener('click',function(e){
@@ -462,7 +529,7 @@ document.addEventListener('keydown',function(e){
 var info=$('info');
 function row(dl,label,val){if(val)dl.insertAdjacentHTML('beforeend','<dt>'+esc(label)+'</dt><dd>'+esc(val)+'</dd>')}
 function srcText(d){
-  if(d.source==='Web form')return 'Added on this page'+(d.addedBy&&d.addedBy!=='Initial load'?' by '+d.addedBy:'')+(d.added?' on '+niceDate(d.added):'')+'.';
+  if(d.source==='Web form')return 'Added on this page'+(d.addedBy&&d.addedBy!=='Initial load'?' by '+pretty(d.addedBy):'')+(d.added?' on '+niceDate(d.added):'')+'.';
   return '';
 }
 function niceDate(iso){var x=new Date(iso+'T00:00:00');return isNaN(x)?iso:x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
@@ -483,7 +550,7 @@ function openInfo(id,fromHash){
   row(dl,'Address',tidy(d.address));
   row(dl,'District',d.district);
   row(dl,'Block',d.block);
-  row(dl,'Sector',d.sector);
+  row(dl,'Workform',d.workform);
   row(dl,'Used for grades',d.grades?d.grades.split(/,\s*/).map(function(g){return 'Grade '+g}).join(', '):'');
   row(dl,'Notes',tidy(d.notes));
   $('iFoot').textContent=srcText(d);
@@ -524,8 +591,8 @@ window.addEventListener('hashchange',function(){var id=location.hash.slice(1);if
 /* download */
 function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function downloadCSV(){
-  var H=['Entry ID','Type','Name','Designation or kind of place','Sector','District','Block','Address','Contact person','Phone','Grades','Notes'];
-  var rows=lastList.map(function(d){return [d.id,d.type,tidy(d.name),tidy(d.detail),d.sector,d.district,d.block,tidy(d.address),tidy(d.person),d.phone,d.grades,tidy(d.notes)]});
+  var H=['Entry ID','Type','Name','Designation or kind of place','Workform','District','Block','Address','Contact person','Phone','Grades','Notes'];
+  var rows=lastList.map(function(d){return [d.id,d.type,tidy(d.name),tidy(d.detail),d.workform,d.district,d.block,tidy(d.address),tidy(d.person),d.phone,d.grades,tidy(d.notes)]});
   var csv='\uFEFF'+[H].concat(rows).map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download='glfv-directory-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
@@ -567,14 +634,14 @@ form.addEventListener('submit',function(e){
     b.innerHTML='<b>This looks like an entry that already exists:</b> '+esc(tidy(dup.name))+(dup.phone?' ('+esc(dup.phone)+')':'')+', '+esc(dup.district)+'. Choose Save entry again to add it anyway, or Cancel.';
     dupAsked=true;return;
   }
-  var entry={type:type,name:name,detail:$('aDetail').value.trim(),sector:$('aSector').value,notes:$('aNotes').value.trim(),district:district,block:$('aBlock').value.trim(),
+  var entry={type:type,name:name,detail:$('aDetail').value.trim(),sector:$('aWorkform').value,notes:$('aNotes').value.trim(),district:district,block:$('aBlock').value.trim(),
     address:$('aAddress').value.trim(),person:$('aPerson').value.trim(),phone:p,grades:grades,addedBy:by,hp:$('aHp').value};
   var save=$('save');save.disabled=true;save.textContent='Saving';
   var done=function(saved){
     save.disabled=false;save.textContent='Save entry';
-    DIR.unshift({source:'Web form',addedBy:by,added:new Date().toISOString().slice(0,10),id:saved&&saved.id||('N-'+Date.now()),type:type,name:name,detail:entry.detail,sector:entry.sector,notes:entry.notes,district:district,block:entry.block,address:entry.address,person:entry.person,phone:p,grades:grades,key:k});
+    DIR.unshift(prep({source:'Web form',addedBy:by,added:new Date().toISOString().slice(0,10),id:saved&&saved.id||('N-'+Date.now()),type:type,name:name,detail:entry.detail,sector:entry.sector,notes:entry.notes,district:district,block:entry.block,address:entry.address,person:entry.person,phone:p,grades:grades,key:k}));
     state.limit=48;render();dlg.close();
-    toast(API?'Added '+name+' to the directory':'Added on this page only. Connect the sheet to keep new entries.');
+    toast(API?'Added '+pretty(name)+' to the directory':'Added on this page only. Connect the sheet to keep new entries.');
   };
   if(!API){done();return}
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(entry)})
